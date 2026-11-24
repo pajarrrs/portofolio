@@ -258,15 +258,20 @@
     }
   }
 
+  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
   const checkTheme = () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'inverted';
+    const inverted = document.documentElement.getAttribute('data-theme') === 'inverted';
+    const isDark = darkMedia.matches ? !inverted : inverted;
     syncTheme(isDark);
   };
   checkTheme();
 
-  // Watch for theme toggle clicks
+  // Watch for theme toggle clicks and OS color-scheme changes
   const observer = new MutationObserver(checkTheme);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (darkMedia.addEventListener) {
+    darkMedia.addEventListener('change', checkTheme);
+  }
 
   // -------------------------------------------------------------
   // Mouse Tracking & Physics

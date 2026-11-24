@@ -1,6 +1,7 @@
 /**
- * Greenprint Portfolio — Vanilla JS controller
- * Zero dependencies. Every behavior degrades gracefully without JS.
+ * iOS Liquid Glass Portfolio — Vanilla JS Controller
+ * Zero dependencies. Smooth scroll-driven spring reveals, sliding pill nav,
+ * interactive specular glass glare, 3D micro-tilt, and CMS synchronization.
  */
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
@@ -8,77 +9,175 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
   const staticMode = new URLSearchParams(window.location.search).has('static');
   if (staticMode) document.documentElement.classList.add('static-mode');
 
   /* ---------------------------------------------------------------------
-     1. Header scroll state + active nav link
+     1. Header scroll state + Sliding iOS Liquid Glass Nav Pill Indicator
      --------------------------------------------------------------------- */
   const header = $('.site-header');
+  const navList = $('.nav-list');
   const navLinks = $$('.nav-link');
+  const desktopNavLinks = navList ? $$('.nav-link', navList) : [];
   const sections = $$('section[id]');
   const mobileToggle = $('.mobile-menu-btn');
   const mobileDrawer = $('.mobile-nav-drawer');
 
+  let navIndicator = null;
+  if (navList && !staticMode) {
+    navIndicator = document.createElement('span');
+    navIndicator.className = 'nav-indicator';
+    navIndicator.setAttribute('aria-hidden', 'true');
+    navList.appendChild(navIndicator);
+    navList.classList.add('has-indicator');
+  }
+
+  const moveNavIndicator = (targetLink) => {
+    if (!navIndicator || !navList || !targetLink) return;
+    const listRect = navList.getBoundingClientRect();
+    const linkRect = targetLink.getBoundingClientRect();
+    if (listRect.width === 0 || linkRect.width === 0) return;
+
+    const offsetLeft = linkRect.left - listRect.left - navList.clientLeft;
+    navIndicator.style.width = `${linkRect.width}px`;
+    navIndicator.style.transform = `translate3d(${offsetLeft}px, 0, 0)`;
+    navIndicator.classList.add('is-ready');
+  };
+
+  const syncActiveNavIndicator = () => {
+    const activeDesktopLink = desktopNavLinks.find((l) => l.classList.contains('active'));
+    if (activeDesktopLink) moveNavIndicator(activeDesktopLink);
+  };
+
+  if (navList && navIndicator) {
+    desktopNavLinks.forEach((link) => {
+      link.addEventListener('mouseenter', () => moveNavIndicator(link));
+    });
+    navList.addEventListener('mouseleave', syncActiveNavIndicator);
+  }
+
+  let lastActiveId = '';
   const updateActiveSection = () => {
+    if (!sections.length) return;
     const probe = window.scrollY + (header ? header.offsetHeight : 0) + window.innerHeight * 0.35;
     let current = sections[0];
     sections.forEach((sec) => {
       if (sec.offsetTop <= probe) current = sec;
     });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
-    navLinks.forEach((link) => {
-      const isActive = link.getAttribute('href') === `#${current.id}`;
-      link.classList.toggle('active', isActive);
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = sections[sections.length - 1];
+    }
+
+    if (current.id !== lastActiveId) {
+      lastActiveId = current.id;
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${current.id}`;
+        link.classList.toggle('active', isActive);
+      });
+      syncActiveNavIndicator();
+    }
+  };
+
+  /* ---------------------------------------------------------------------
+     2. Scroll Progress, Parallax Variables & RAF-Throttled Scroll Loop
+     --------------------------------------------------------------------- */
+  const progress = $('.scroll-progress');
+  let parallaxImgs = [];
+
+  const refreshParallaxTargets = () => {
+    parallaxImgs = $$('.service-card-art img, .project-thumb img');
+  };
+
+  const updateProgressAndParallax = () => {
+    const scrollY = window.scrollY;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, scrollY / max) : 0;
+
+    if (progress) {
+      progress.style.transform = `scaleX(${ratio})`;
+    }
+
+    if (!reduceMotion && !staticMode) {
+      doc.style.setProperty('--scroll-y', `${scrollY.toFixed(1)}px`);
+
+      const vh = window.innerHeight;
+      for (let i = 0; i < parallaxImgs.length; i++) {
+        const img = parallaxImgs[i];
+        const rect = img.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const shift = Math.max(-12, Math.min(12, centerOffset * -18));
+          img.style.setProperty('--img-parallax', `${shift.toFixed(1)}px`);
+        }
+      }
+    }
+  };
+
+  let scrollTicking = false;
+  const onScroll = () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+      updateProgressAndParallax();
+      updateActiveSection();
+      scrollTicking = false;
     });
   };
 
-  const onScroll = () => {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 24);
-    updateProgress();
-    updateActiveSection();
-  };
-
-  /* ---------------------------------------------------------------------
-     2. Scroll progress hairline
-     --------------------------------------------------------------------- */
-  const progress = $('.scroll-progress');
-  const updateProgress = () => {
-    if (!progress) return;
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-    progress.style.transform = `scaleX(${ratio})`;
-  };
-
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', updateProgress, { passive: true });
-  onScroll();
+  window.addEventListener('resize', () => {
+    updateProgressAndParallax();
+    syncActiveNavIndicator();
+  }, { passive: true });
+
+  refreshParallaxTargets();
+  if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+  updateProgressAndParallax();
+  updateActiveSection();
+  // Re-sync pill position once fonts/layout settle
+  window.requestAnimationFrame(syncActiveNavIndicator);
 
   /* ---------------------------------------------------------------------
-     3. Mobile drawer
+     3. Mobile Drawer (with outside-click & Escape key dismissal)
      --------------------------------------------------------------------- */
   if (mobileToggle && mobileDrawer) {
-    mobileToggle.addEventListener('click', () => {
+    const closeMobileDrawer = () => {
+      mobileDrawer.classList.remove('open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const open = mobileDrawer.classList.toggle('open');
       mobileToggle.setAttribute('aria-expanded', String(open));
     });
 
     $$('a', mobileDrawer).forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMobileDrawer);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        mobileDrawer.classList.contains('open') &&
+        !mobileDrawer.contains(e.target) &&
+        !mobileToggle.contains(e.target)
+      ) {
+        closeMobileDrawer();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        closeMobileDrawer();
+      }
     });
   }
 
   /* ---------------------------------------------------------------------
-      4. Active section indicator (scroll-based, deterministic)
-     --------------------------------------------------------------------- */
-  updateActiveSection();
-
-  /* ---------------------------------------------------------------------
-     5. Theme inversion toggle (persisted)
+     4. Theme Inversion Toggle (persisted + OS media query aware)
      --------------------------------------------------------------------- */
   const themeToggle = $('.theme-toggle');
   if (themeToggle) {
@@ -105,63 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------------------------------------------------------------------
-     6. Custom cursor (fine pointers only, respects reduced motion)
-     --------------------------------------------------------------------- */
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-  const cursorDot = $('.cursor-dot');
-  const cursorRing = $('.cursor-ring');
-
-  if (finePointer && !reduceMotion && cursorDot && cursorRing) {
-    document.documentElement.classList.add('has-cursor');
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-    let cursorVisible = false;
-
-    const renderCursor = () => {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      requestAnimationFrame(renderCursor);
-    };
-    requestAnimationFrame(renderCursor);
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!cursorVisible) {
-        cursorVisible = true;
-        ringX = mouseX;
-        ringY = mouseY;
-        document.body.classList.add('cursor-on');
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', () => document.body.classList.remove('cursor-on'));
-    document.addEventListener('mouseenter', () => {
-      if (cursorVisible) document.body.classList.add('cursor-on');
-    });
-
-    document.addEventListener('mouseover', (e) => {
-      const t = e.target;
-      if (!(t instanceof Element)) return;
-
-      const isText = t.closest('input, textarea');
-      document.body.classList.toggle('cursor-text', Boolean(isText));
-
-      const isInteractive = t.closest('a, button, .filter-btn, .project-thumb, label');
-      document.body.classList.toggle('cursor-hover', Boolean(isInteractive) && !isText);
-
-      const isDarkZone = t.closest('[data-cursor-dark], .section--deep, .band');
-      document.body.classList.toggle('cursor-dark', Boolean(isDarkZone));
-    });
-  }
-
-  /* ---------------------------------------------------------------------
-     7. Hero metric count-up (final text always exact)
+     5. Hero Metric Count-Up (final text always exact)
      --------------------------------------------------------------------- */
   const metrics = $$('[data-count]');
 
@@ -200,48 +243,142 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------------------------------------------------------------------
-     8. Scroll reveal (staggered per parent group)
+     6. Scroll Reveal Engine (Staggered iOS Spring + Section Headers)
      --------------------------------------------------------------------- */
-  const revealEls = $$('[data-reveal]');
-
-  revealEls.forEach((el) => {
-    const parent = el.parentElement;
-    if (!parent) return;
-    const siblings = $$('[data-reveal]', parent).filter((s) => s.parentElement === parent);
-    el.style.setProperty('--stagger', siblings.indexOf(el));
+  // Automatically tag section headers, titles, and filter bar so every section
+  // animates fluidly on scroll instead of only cards.
+  const autoRevealSelectors = [
+    '.section-marker',
+    '.section .display-title',
+    '.services-desc',
+    '.exp-header-desc',
+    '.portfolio-header-right',
+    '.filter-row',
+    '.exp-languages'
+  ];
+  $$(autoRevealSelectors.join(', ')).forEach((el) => {
+    if (!el.hasAttribute('data-reveal')) {
+      el.setAttribute('data-reveal', '');
+    }
   });
 
-  if (revealEls.length && 'IntersectionObserver' in window && !staticMode) {
-    const revealObserver = new IntersectionObserver((entries) => {
+  let revealObserver = null;
+  if ('IntersectionObserver' in window && !staticMode && !reduceMotion) {
+    revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-revealed');
         revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach((el) => {
-      el.classList.add('is-revealed');
-      if (staticMode) {
-        el.style.transition = 'none';
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      }
-    });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
   }
 
+  const initReveals = (scope = document) => {
+    const els = $$('[data-reveal]', scope);
+    els.forEach((el) => {
+      const parent = el.parentElement;
+      if (parent) {
+        const siblings = $$('[data-reveal]', parent).filter((s) => s.parentElement === parent);
+        el.style.setProperty('--stagger', Math.max(0, siblings.indexOf(el)));
+      }
+
+      if (staticMode || reduceMotion || !revealObserver) {
+        el.classList.add('is-revealed');
+        if (staticMode) {
+          el.style.transition = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          el.style.filter = 'none';
+        }
+        return;
+      }
+
+      // Immediately reveal elements already well inside the viewport, observe the rest
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        el.classList.add('is-revealed');
+      } else if (!el.classList.contains('is-revealed')) {
+        revealObserver.observe(el);
+      }
+    });
+  };
+
+  initReveals();
+
   /* ---------------------------------------------------------------------
-     9. Portfolio filtering with FLIP animation
+     7. Interactive Liquid Glass Specular Glare & Precision 3D Micro-Tilt
+     --------------------------------------------------------------------- */
+  const glassCardSelector = [
+    '.hero-intro',
+    '.metric',
+    '.spec-sheet',
+    '.about-content',
+    '.service-card',
+    '.exp-entry',
+    '.exp-meta-block',
+    '.project-card',
+    '.contact-left',
+    '.contact-form-card'
+  ].join(', ');
+
+  const initInteractiveGlass = (scope = document) => {
+    if (!finePointer || reduceMotion || staticMode) return;
+    const cards = $$(glassCardSelector, scope);
+    cards.forEach((card) => {
+      if (card.dataset.glassBound === '1') return;
+      card.dataset.glassBound = '1';
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x.toFixed(0)}px`);
+        card.style.setProperty('--my', `${y.toFixed(0)}px`);
+
+        // Precision micro-tilt (gentler on wide cards)
+        const maxDeg = rect.width > 640 ? 0.85 : 1.75;
+        const normX = (x / rect.width) - 0.5;
+        const normY = (y / rect.height) - 0.5;
+        const ry = (normX * maxDeg * 2).toFixed(2);
+        const rx = (-normY * maxDeg * 2).toFixed(2);
+        card.style.setProperty('--rx', `${rx}deg`);
+        card.style.setProperty('--ry', `${ry}deg`);
+      }, { passive: true });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      }, { passive: true });
+    });
+  };
+
+  initInteractiveGlass();
+
+  /* ---------------------------------------------------------------------
+     8. Portfolio Filtering with FLIP Spring Animation & Spotlight State
      --------------------------------------------------------------------- */
   const filterBtns = $$('.filter-btn');
+  const projectsGrid = $('.projects-grid');
   let projectCards = $$('.project-card');
-  const flipEase = 'cubic-bezier(0.22, 0.8, 0.36, 1)';
+  const flipEase = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
   const matchesFilter = (card, value) => {
     const cat = card.getAttribute('data-category') || '';
     return value === 'all' || cat.split(/\s+/).includes(value);
   };
+
+  const syncFeaturedProjectCard = (filterValue) => {
+    projectCards = $$('.project-card');
+    if (projectsGrid) {
+      projectsGrid.classList.toggle('is-filtered', filterValue !== 'all');
+    }
+    projectCards.forEach((card, idx) => {
+      card.classList.toggle('is-featured', filterValue === 'all' && idx === 0);
+    });
+  };
+
+  syncFeaturedProjectCard('all');
 
   const applyFilter = (value) => {
     projectCards = $$('.project-card');
@@ -251,17 +388,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const firstRects = new Map();
-    if (!reduceMotion) {
+    if (!reduceMotion && !staticMode) {
       projectCards.forEach((card) => {
-        if (!card.classList.contains('is-hidden')) firstRects.set(card, card.getBoundingClientRect());
+        if (!card.classList.contains('is-hidden')) {
+          firstRects.set(card, card.getBoundingClientRect());
+        }
       });
     }
 
+    syncFeaturedProjectCard(value);
+
     projectCards.forEach((card) => {
-      card.classList.toggle('is-hidden', !matchesFilter(card, value));
+      const match = matchesFilter(card, value);
+      card.classList.toggle('is-hidden', !match);
+      if (match) card.classList.add('is-revealed');
     });
 
-    if (reduceMotion) return;
+    if (reduceMotion || staticMode) return;
 
     requestAnimationFrame(() => {
       projectCards.forEach((card) => {
@@ -270,8 +413,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const wasVisible = visibleBefore.get(card);
         if (!wasVisible) {
           card.animate(
-            [{ opacity: 0, transform: 'translateY(14px) scale(0.98)' }, { opacity: 1, transform: 'none' }],
-            { duration: 340, easing: flipEase }
+            [
+              { opacity: 0, transform: 'translate3d(0, 18px, 0) scale(0.96)', filter: 'blur(4px)' },
+              { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)', filter: 'blur(0px)' }
+            ],
+            { duration: 380, easing: flipEase }
           );
           return;
         }
@@ -284,8 +430,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!dx && !dy) return;
 
         card.animate(
-          [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
-          { duration: 420, easing: flipEase }
+          [{ transform: `translate3d(${dx}px, ${dy}px, 0)` }, { transform: 'translate3d(0, 0, 0)' }],
+          { duration: 440, easing: flipEase }
         );
       });
     });
@@ -300,7 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------------------------------------------------------------------
-     10. Project preview modal
+     9. Project Preview Modal
      --------------------------------------------------------------------- */
   const modal = $('#projectModal');
   const modalImg = $('#modalImg');
@@ -366,7 +512,8 @@ document.addEventListener('DOMContentLoaded', () => {
   bindProjectInteractions();
 
   /* ---------------------------------------------------------------------
-     CMS Integration: Sync full content from Turso Database
+     10. CMS Integration: Sync Full Content from Turso Database
+         (Preserves Scroll Reveal & Interactive Glass Glare on Re-render)
      --------------------------------------------------------------------- */
   const syncFullContentFromCMS = async () => {
     try {
@@ -447,7 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const num = String(idx + 1).padStart(2, '0');
 
             return `
-              <article class="service-card is-revealed" data-reveal>
+              <article class="service-card" data-reveal>
                 <span class="card-index">${num}</span>
                 <div class="service-card-art">
                   <img src="${imgSrc}" alt="${s.title}" loading="lazy" decoding="async">
@@ -457,6 +604,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="service-tags">${tagsHtml}</div>
               </article>`;
           }).join('\n');
+          initReveals(servicesGridEl);
+          initInteractiveGlass(servicesGridEl);
         }
       }
 
@@ -494,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }).join('\n');
 
             return `
-              <article class="exp-entry is-revealed" data-reveal>
+              <article class="exp-entry" data-reveal>
                 <div class="exp-company-row">
                   <span class="exp-company">${c.company}</span>
                   <span class="exp-company-period">${c.period}</span>
@@ -502,6 +651,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${rolesHtml}
               </article>`;
           }).join('\n');
+          initReveals(expTimelineEl);
+          initInteractiveGlass(expTimelineEl);
         }
       }
 
@@ -509,13 +660,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (Array.isArray(projects) && projects.length > 0) {
         const grid = $('.projects-grid');
         if (grid) {
-          grid.innerHTML = projects.map((p) => {
+          grid.innerHTML = projects.map((p, idx) => {
             const tags = (p.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
             const tagsHtml = tags.map((t) => `<span class="tag tag--mono">${t}</span>`).join('\n                ');
             const imgSrc = p.image || 'images/jasakita.webp';
+            const featuredClass = idx === 0 ? ' is-featured' : '';
 
             return `
-              <article class="project-card is-revealed" data-category="${p.category || 'fullstack'}" data-reveal>
+              <article class="project-card${featuredClass}" data-category="${p.category || 'fullstack'}" data-reveal>
                 <div class="project-thumb">
                   <span class="project-chip">${p.chip || 'Project'}</span>
                   <img src="${imgSrc}" alt="${p.title}" loading="lazy" decoding="async">
@@ -541,10 +693,13 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
           bindProjectInteractions();
+          initReveals(grid);
+          initInteractiveGlass(grid);
 
           const activeFilter = $('.filter-btn.is-active');
           if (activeFilter) {
-            applyFilter(activeFilter.getAttribute('data-filter') || 'all');
+            const currentFilter = activeFilter.getAttribute('data-filter') || 'all';
+            if (currentFilter !== 'all') applyFilter(currentFilter);
           }
         }
       }
@@ -580,6 +735,9 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       }
+
+      refreshParallaxTargets();
+      updateProgressAndParallax();
     } catch (err) {
       console.debug('CMS fetch fallback to static HTML:', err);
     }
@@ -599,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------------------------------------------------------------------
-     11. One-click copy email + toast
+     11. One-Click Copy Email + Toast
      --------------------------------------------------------------------- */
   const copyBtn = $('.btn-copy-email');
   const toast = $('#toastNotification');
@@ -614,7 +772,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
-const email = copyBtn.getAttribute('data-email') || 'pajarr2302@gmail.com';
+      const email = copyBtn.getAttribute('data-email') || 'pajarr2302@gmail.com';
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(email);
@@ -634,8 +792,9 @@ const email = copyBtn.getAttribute('data-email') || 'pajarr2302@gmail.com';
       }
     });
   }
+
   /* ---------------------------------------------------------------------
-     12. Contact form -> Resend (via /api/contact)
+     12. Contact Form -> Resend (via /api/contact)
      --------------------------------------------------------------------- */
   const form = $('#contactForm');
   if (form) {
@@ -676,7 +835,7 @@ const email = copyBtn.getAttribute('data-email') || 'pajarr2302@gmail.com';
         }
 
         form.reset();
-        showToast('Message sent. I\'ll get back to you soon.');
+        showToast("Message sent. I'll get back to you soon.");
       } catch (err) {
         showToast('Send failed. Email me directly: pajarr2302@gmail.com');
       } finally {
