@@ -261,6 +261,69 @@ async function initDb() {
       });
     }
 
+    // One-time idempotent sync for Laci Vault on existing production Turso DBs
+    const laciSyncFlag = await db.execute({
+      sql: 'SELECT key FROM site_content WHERE key = ?',
+      args: ['seed_sync_laci_vault_v1']
+    });
+    if (laciSyncFlag.rows.length === 0) {
+      const laciSeed = seed.projects.find((p) => p.image === 'images/laci-vault.webp');
+      if (laciSeed) {
+        const existing = await db.execute({
+          sql: 'SELECT id FROM projects WHERE image = ?',
+          args: [laciSeed.image]
+        });
+        if (existing.rows.length === 0) {
+          await db.execute('UPDATE projects SET order_index = order_index + 1');
+          await db.execute({
+            sql: `INSERT INTO projects (title, category, chip, description, tags, image, order_index)
+                  VALUES (?, ?, ?, ?, ?, ?, 0)`,
+            args: [
+              laciSeed.title,
+              laciSeed.category,
+              laciSeed.chip,
+              laciSeed.description,
+              laciSeed.tags,
+              laciSeed.image
+            ]
+          });
+        }
+      }
+      const heroRow3 = await db.execute({
+        sql: 'SELECT data FROM site_content WHERE key = ?',
+        args: ['hero']
+      });
+      if (heroRow3.rows.length > 0) {
+        try {
+          const heroData = JSON.parse(String(heroRow3.rows[0].data));
+          if (Array.isArray(heroData.metrics)) {
+            let changed = false;
+            for (const m of heroData.metrics) {
+              if (
+                m.lbl === 'Delivered Projects' &&
+                (m.val === '13+' || m.val === '14+' || m.val === '15+')
+              ) {
+                m.val = '16+';
+                changed = true;
+              }
+            }
+            if (changed) {
+              await db.execute({
+                sql: "UPDATE site_content SET data = ?, updated_at = datetime('now') WHERE key = 'hero'",
+                args: [JSON.stringify(heroData)]
+              });
+            }
+          }
+        } catch {
+          // Ignore malformed hero JSON
+        }
+      }
+      await db.execute({
+        sql: 'INSERT OR IGNORE INTO site_content (key, data) VALUES (?, ?)',
+        args: ['seed_sync_laci_vault_v1', JSON.stringify({ synced: true })]
+      });
+    }
+
     return db;
   })();
 

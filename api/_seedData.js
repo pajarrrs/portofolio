@@ -1,13 +1,22 @@
 // Full seed data extracted directly from index.html
 const projects = [
   {
+    title: 'Laci — Offline Personal Vault & Encrypted Notes App',
+    category: 'fullstack',
+    chip: 'Mobile Vault & Security',
+    description: 'Aplikasi mobile React Native bergaya iOS clean (offline-first) untuk menyimpan data pribadi, kredensial, nomor rekening bank, kartu, dan catatan terstruktur. Dilindungi PIN 6 digit & Biometrik, enkripsi lokal AES-256-GCM + modul native Android PBKDF2-HMAC-SHA256 (80.000 iterasi), kategori kustom adaptif, auto-lock, proteksi screenshot, cadangan terenkripsi .laci, serta impor massal CSV.',
+    tags: 'React Native, Expo, TypeScript, AES-256-GCM',
+    image: 'images/laci-vault.webp',
+    order_index: 0
+  },
+  {
     title: 'SplitStruk — AI Receipt OCR & Precision Split-Bill PWA',
     category: 'fullstack enterprise',
     chip: 'AI OCR & Fintech PWA',
     description: 'Aplikasi PWA bergaya iOS untuk scan struk belanja & restoran (Hybrid Gemini Vision + Tesseract.js lokal), edit item/harga/pajak/diskon, patungan multi-orang dengan pembagian integer IDR presisi tanpa selisih Rp1, tracking status lunas, upload QRIS, serta link tagihan & rekap WhatsApp siap bagikan.',
     tags: 'Next.js, Gemini Vision, Tesseract.js, SQLite',
     image: 'images/splitstruk.webp',
-    order_index: 0
+    order_index: 1
   },
   {
     title: 'Abangku Driver — Office Group Ordering PWA & Live Tracking',
@@ -16,7 +25,7 @@ const projects = [
     description: 'Aplikasi PWA mobile-first untuk pemesanan titip makan & barang kantor dalam 2 sesi harian dengan pembagian 2 driver. Dilengkapi batching otomatis per warung, distribusi QRIS pedagang tanpa spam grup, input harga massal + price memory, pelacakan GPS driver real-time, notifikasi sesi, dan panel Super Admin.',
     tags: 'Next.js, Tailwind CSS, SQLite, Leaflet GPS',
     image: 'images/abangku-driver.webp',
-    order_index: 1
+    order_index: 2
   },
   {
     title: 'JasaKita — On-Demand Service Marketplace & Bidding',
@@ -147,7 +156,7 @@ const hero = {
   ctaLink: '#portfolio',
   metrics: [
     { val: '3+', lbl: 'Years Experience' },
-    { val: '15+', lbl: 'Delivered Projects' },
+    { val: '16+', lbl: 'Delivered Projects' },
     { val: '8+', lbl: 'Enterprise Modules' }
   ],
   tickerItems: 'LARAVEL, PHP, VUE.JS, REACT.JS, NEXT.JS, NODE.JS, MYSQL, POSTGRESQL, REDIS, NGINX, REST API, SENTRY'
