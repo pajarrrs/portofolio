@@ -324,6 +324,40 @@ async function initDb() {
       });
     }
 
+    // One-time idempotent sync to standardize legacy Indonesian project copy & generic Hero/Contact copy to English
+    const unslopSyncFlag = await db.execute({
+      sql: 'SELECT key FROM site_content WHERE key = ?',
+      args: ['seed_sync_unslop_en_v1']
+    });
+    if (unslopSyncFlag.rows.length === 0) {
+      for (const p of seed.projects) {
+        await db.execute({
+          sql: `UPDATE projects
+                SET title = ?, category = ?, chip = ?, description = ?, tags = ?, order_index = ?
+                WHERE image = ?`,
+          args: [p.title, p.category, p.chip, p.description, p.tags, p.order_index, p.image]
+        });
+      }
+
+      await db.execute({
+        sql: "INSERT OR REPLACE INTO site_content (key, data, updated_at) VALUES ('hero', ?, datetime('now'))",
+        args: [JSON.stringify(seed.hero)]
+      });
+      await db.execute({
+        sql: "INSERT OR REPLACE INTO site_content (key, data, updated_at) VALUES ('about', ?, datetime('now'))",
+        args: [JSON.stringify(seed.about)]
+      });
+      await db.execute({
+        sql: "INSERT OR REPLACE INTO site_content (key, data, updated_at) VALUES ('contact', ?, datetime('now'))",
+        args: [JSON.stringify(seed.contact)]
+      });
+
+      await db.execute({
+        sql: 'INSERT OR IGNORE INTO site_content (key, data) VALUES (?, ?)',
+        args: ['seed_sync_unslop_en_v1', JSON.stringify({ synced: true })]
+      });
+    }
+
     return db;
   })();
 

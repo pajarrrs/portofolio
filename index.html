@@ -4,39 +4,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Primary Meta Tags -->
-  <title>Pajar &bull; Software Engineer &amp; Backend Specialist</title>
-  <meta name="title" content="Pajar • Software Engineer & Backend Specialist">
+  <title>Pajar &mdash; Software Engineer &amp; Backend Specialist</title>
+  <meta name="title" content="Pajar — Software Engineer & Backend Specialist">
   <meta name="description" content="Pajar is a Software Engineer with 3+ years of experience building and maintaining enterprise web applications for retail, ERP, logistics, HRIS, and government systems.">
-  <meta name="keywords" content="Pajar, Software Engineer, Backend Developer, Fullstack Developer, Laravel, Node.js, React.js, Next.js, Vue.js, JukutTaman, Siarvi, SiPTM, Web Development, Portfolio">
+  <meta name="keywords" content="Pajar, Software Engineer, Backend Developer, Fullstack Developer, Laravel, Node.js, React.js, Next.js, Vue.js, PostgreSQL, MySQL, Portfolio">
   <meta name="author" content="Pajar">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://pajarr.vercel.app/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-  <!-- Open Graph / Facebook / LinkedIn / WhatsApp Rich Link Previews -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pajarr.vercel.app/">
-  <meta property="og:title" content="Pajar &bull; Software Engineer &amp; Backend Specialist">
-  <meta property="og:description" content="Pajar is a Software Engineer with 3+ years of experience building and maintaining enterprise web applications, resilient backends, and healthcare platforms.">
+  <meta property="og:title" content="Pajar — Software Engineer &amp; Backend Specialist">
+  <meta property="og:description" content="Software Engineer with 3+ years of experience building and maintaining enterprise web applications, resilient backends, and healthcare platforms.">
   <meta property="og:image" content="https://pajarr.vercel.app/images/og-image.png">
   <meta property="og:image:secure_url" content="https://pajarr.vercel.app/images/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pajar &bull; Software Engineer Portfolio Preview">
-  <meta property="og:site_name" content="Pajar Portfolio">
+  <meta property="og:image:alt" content="Pajar — Software Engineer Portfolio">
+  <meta property="og:site_name" content="Pajar">
   <meta property="og:locale" content="en_US">
 
-  <!-- Twitter / X Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://pajarr.vercel.app/">
-  <meta name="twitter:title" content="Pajar &bull; Software Engineer &amp; Backend Specialist">
-  <meta name="twitter:description" content="Pajar is a Software Engineer with 3+ years of experience building and maintaining enterprise web applications, resilient backends, and healthcare platforms.">
+  <meta name="twitter:title" content="Pajar — Software Engineer &amp; Backend Specialist">
+  <meta name="twitter:description" content="Software Engineer with 3+ years of experience building and maintaining enterprise web applications, resilient backends, and healthcare platforms.">
   <meta name="twitter:image" content="https://pajarr.vercel.app/images/og-image.png">
-  <meta name="twitter:image:alt" content="Pajar &bull; Software Engineer Portfolio Preview">
+  <meta name="twitter:image:alt" content="Pajar — Software Engineer Portfolio">
 
-  <!-- Google Structured Data (JSON-LD Schema.org) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,18 +59,14 @@
   }
   </script>
 
-  <!-- iOS Liquid Glass Stylesheet (Minified) -->
   <link rel="stylesheet" href="css/modern-style.min.css">
 
-  <!-- Theme boot: apply saved (or ?theme=inverted) theme before first paint -->
   <script>
     (function () {
       try {
         var root = document.documentElement;
         var query = new URLSearchParams(window.location.search);
-        if (query.get('theme') === 'inverted') {
-          root.setAttribute('data-theme', 'inverted');
-        } else if (localStorage.getItem('pajar-theme') === 'inverted') {
+        if (query.get('theme') === 'inverted' || localStorage.getItem('pajar-theme') === 'inverted') {
           root.setAttribute('data-theme', 'inverted');
         }
       } catch (e) { }
@@ -84,411 +76,368 @@
 
 <body>
 
-  <!-- Scroll progress hairline & custom cursor -->
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-
-  <!-- =========================================================================
-       Header & Navigation
-       ========================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#hero" class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        pajar.
+        <span>Pajar</span>
+        <span class="brand-role">/ Software Engineer</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
         <ul class="nav-list">
           <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#services" class="nav-link">Capabilities</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
-          <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+          <li><a href="#portfolio" class="nav-link">Projects</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Invert theme">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Switch theme">
           <span class="theme-toggle-icon" aria-hidden="true"></span>
         </button>
         <a href="#contact" class="btn btn-solid header-cta">Contact</a>
-        <button class="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <button class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Nav Drawer -->
     <div class="mobile-nav-drawer">
       <a href="#about" class="nav-link">About</a>
-      <a href="#services" class="nav-link">Services</a>
+      <a href="#services" class="nav-link">Capabilities</a>
       <a href="#experience" class="nav-link">Experience</a>
-      <a href="#portfolio" class="nav-link">Portfolio</a>
+      <a href="#portfolio" class="nav-link">Projects</a>
       <a href="#contact" class="nav-link">Contact</a>
-      <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="btn btn-solid drawer-cv" download>
+      <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="btn btn-solid drawer-cv" data-cv-link download>
         Download CV
       </a>
     </div>
   </header>
 
   <main>
-    <!-- =========================================================================
-         Hero — Giant Poster Type + Terminal Console Portrait
-         ========================================================================= -->
+    <!-- Hero -->
     <section class="hero" id="hero">
       <div class="container">
-
         <div class="hero-meta">
-          <span class="mono-tag">// Software Engineer</span>
-          <span class="mono-tag">Bogor, ID &mdash; UTC+7</span>
+          <span class="status-indicator">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to WFO &mdash; Jabodetabek</span>
+          </span>
+          <span id="heroRoleText">Software Engineer</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span id="heroLocationText">Bogor, ID &middot; UTC+7</span>
         </div>
 
         <h1 class="hero-heading">
-          <span class="sr-only">Pajar &mdash; Software Engineer &amp; Backend Specialist</span>
-          <span class="hero-line hero-line--solid" style="--i:0" aria-hidden="true">BUILD</span>
-          <span class="hero-line hero-line--outline" style="--i:1" aria-hidden="true">NOW</span>
+          <span class="hero-line hero-line--solid">Pajar</span>
+          <span class="hero-line hero-line--outline">Software Engineer building reliable enterprise web systems.</span>
         </h1>
 
-        <div class="hero-grid">
+        <div class="hero-intro">
+          <p>
+            3+ years of experience developing and maintaining production applications across retail E-Commerce, ERP,
+            logistics, HRIS, and national healthcare systems &mdash; focused on query performance, data integrity, and
+            maintainable code.
+          </p>
+        </div>
 
-          <div class="hero-intro">
-            <p>
-              Software Engineer specializing in enterprise web applications, high-performance APIs, and reliable production systems that scale.
-            </p>
-            <a href="#portfolio" class="btn btn-solid">Explore Works</a>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-solid">View Selected Work</a>
+          <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="btn btn-outline" data-cv-link download>Download CV</a>
+          <a href="https://github.com/pajarrrs" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub &nearr;</a>
+          <a href="https://www.linkedin.com/in/pajar-09a1a023b/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn &nearr;</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-val">3+</div>
+            <div class="metric-lbl">Years Experience</div>
           </div>
-
-          <div class="hero-metrics">
-            <div class="metric">
-              <div class="metric-val" data-count>3+</div>
-              <div class="metric-lbl">Years Experience</div>
-            </div>
-            <div class="metric">
-              <div class="metric-val" data-count>16+</div>
-              <div class="metric-lbl">Delivered Projects</div>
-            </div>
-            <div class="metric">
-              <div class="metric-val" data-count>8+</div>
-              <div class="metric-lbl">Enterprise Modules</div>
-            </div>
+          <div class="metric">
+            <div class="metric-val">16+</div>
+            <div class="metric-lbl">Delivered Systems</div>
           </div>
+          <div class="metric">
+            <div class="metric-val">8+</div>
+            <div class="metric-lbl">Enterprise Modules</div>
+          </div>
+        </div>
 
+        <div class="stack-strip" aria-label="Core Technologies">
+          <span class="stack-strip-label">Core Stack</span>
+          <ul class="stack-list" id="coreStackList">
+            <li>Laravel</li>
+            <li>PHP</li>
+            <li>TypeScript</li>
+            <li>JavaScript</li>
+            <li>Node.js</li>
+            <li>Vue.js</li>
+            <li>React.js</li>
+            <li>Next.js</li>
+            <li>PostgreSQL</li>
+            <li>MySQL</li>
+            <li>Redis</li>
+            <li>Nginx</li>
+            <li>Sentry</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         Tech Stack Ticker Ribbon
-         ========================================================================= -->
-    <div class="ticker-band" aria-label="Technologies">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <div class="ticker-item">LARAVEL <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">PHP <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">VUE.JS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">REACT.JS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">NEXT.JS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">NODE.JS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">MYSQL <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">POSTGRESQL <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">REDIS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">NGINX <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">REST API <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">SENTRY <span class="ticker-star">&bull;</span></div>
-        </div>
-        <div class="ticker-group" aria-hidden="true">
-          <div class="ticker-item">LARAVEL <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">PHP <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">VUE.JS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">REACT.JS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">NEXT.JS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">NODE.JS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">MYSQL <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">POSTGRESQL <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">REDIS <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">NGINX <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">REST API <span class="ticker-star">&bull;</span></div>
-          <div class="ticker-item">SENTRY <span class="ticker-star">&bull;</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- =========================================================================
-         About Section
-         ========================================================================= -->
+    <!-- 01 / About -->
     <section class="section about" id="about">
       <div class="container">
         <div class="section-marker" data-index="01" data-label="About"></div>
 
         <div class="about-layout">
-          <div class="about-headline">
-            <h2 class="display-title">
-              <span class="title-line">About</span>
-              <span class="title-line title-line--accent">Pajar</span>
-            </h2>
-
-            <div class="about-specsheet" data-reveal>
-              <div class="spec-sheet">
-                <div class="spec-sheet-title"><span>Spec Sheet</span><span>01</span></div>
-                <div class="spec-row"><span class="spec-k">Name</span><span class="spec-v">Pajar</span></div>
-                <div class="spec-row"><span class="spec-k">Role</span><span class="spec-v">Software Engineer</span></div>
-                <div class="spec-row"><span class="spec-k">Based In</span><span class="spec-v">Bogor, West Java, ID</span></div>
-                <div class="spec-row"><span class="spec-k">Experience</span><span class="spec-v">3+ Years</span></div>
-                <div class="spec-row"><span class="spec-k">Focus</span><span class="spec-v">Enterprise Web Apps · Query Performance · Live-System Troubleshooting</span></div>
-                <div class="spec-row"><span class="spec-k">Status</span><span class="spec-v">Open to WFO — Jabodetabek</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-content" data-reveal>
-            <div class="about-top-row">
-              <span class="bracket-badge">Who?</span>
-              <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="btn btn-outline" download>
-                Download CV
-              </a>
-            </div>
-
+          <div class="about-content">
+            <h2 class="display-title">Engineering Background</h2>
             <p class="about-lead">
               Software Engineer with 3+ years of experience building and maintaining enterprise web applications
               for retail, ERP, logistics, HRIS, and government systems.
             </p>
-
             <p class="about-sub">
-              Fullstack across Laravel, Node.js, React.js, Next.js, and Vue.js — with a strong focus on query
-              performance, clean and maintainable code, and live-system troubleshooting. I turn slow or
-              error-prone workflows into reliable features, working closely with business users and
-              cross-functional teams.
+              Working across Laravel, Node.js, Vue.js, React.js, and Next.js with a strong focus on database query
+              performance, defensive data handling, and live-system troubleshooting. I collaborate directly with
+              operational and business teams to turn slow or brittle workflows into dependable production software.
             </p>
-
             <div class="about-cta">
-              <a href="#contact" class="btn btn-solid">Work With Me &nearr;</a>
+              <a href="#contact" class="btn btn-solid">Get in Touch</a>
+              <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="btn btn-outline" data-cv-link download>
+                Download CV (PDF)
+              </a>
+            </div>
+          </div>
+
+          <div class="about-specsheet">
+            <div class="spec-sheet">
+              <div class="spec-sheet-title"><span>Profile Specification</span><span>01</span></div>
+              <div class="spec-row"><span class="spec-k">Name</span><span class="spec-v">Pajar</span></div>
+              <div class="spec-row"><span class="spec-k">Role</span><span class="spec-v">Software Engineer Specialist</span></div>
+              <div class="spec-row"><span class="spec-k">Location</span><span class="spec-v">Bogor, West Java, ID</span></div>
+              <div class="spec-row"><span class="spec-k">Experience</span><span class="spec-v">3+ Years</span></div>
+              <div class="spec-row"><span class="spec-k">Focus</span><span class="spec-v">Enterprise Web, Query Optimization, Production Debugging</span></div>
+              <div class="spec-row"><span class="spec-k">Availability</span><span class="spec-v">Open to WFO &mdash; Jabodetabek</span></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         Services Section
-         ========================================================================= -->
-    <section class="section section--alt services" id="services">
+    <!-- 02 / Capabilities -->
+    <section class="section services" id="services">
       <div class="container">
-        <div class="section-marker" data-index="02" data-label="Services"></div>
+        <div class="section-marker" data-index="02" data-label="Capabilities"></div>
 
         <div class="services-header">
-          <h2 class="display-title">
-            <span class="title-line">Engineering</span>
-            <span class="title-line title-line--accent">Services</span>
-          </h2>
+          <h2 class="display-title">Core Capabilities</h2>
           <p class="services-desc">
-            Launching robust web architectures and data-driven systems into production with reliable, clean engineering.
+            Production backend engineering, high-volume relational data workloads, and fullstack operational tooling.
           </p>
         </div>
 
         <div class="services-grid">
-          <article class="service-card" data-reveal>
+          <article class="service-card">
             <span class="card-index">01</span>
-            <div class="service-card-art">
-              <img src="images/siarvi.webp" alt="Backend Architecture" loading="lazy" decoding="async">
-            </div>
-            <h3 class="service-card-title">Backend &amp; API Architecture</h3>
+            <h3 class="service-card-title">Backend &amp; API Engineering</h3>
             <p class="service-card-desc">
-              Designing scalable RESTful APIs, high-throughput microservices, authentication systems, and optimized
-              database schemas.
+              Designing maintainable REST APIs, asynchronous job pipelines, authentication flows, and relational
+              database schemas tuned for high-volume transactional workloads.
             </p>
             <div class="service-tags">
               <span class="tag">Laravel</span>
               <span class="tag">PHP</span>
-              <span class="tag">REST API</span>
-              <span class="tag">MySQL</span>
-            </div>
-          </article>
-
-          <article class="service-card" data-reveal>
-            <span class="card-index">02</span>
-            <div class="service-card-art">
-              <img src="images/siptm.webp" alt="Government Systems" loading="lazy" decoding="async">
-            </div>
-            <h3 class="service-card-title">Healthcare &amp; Gov Systems</h3>
-            <p class="service-card-desc">
-              Architecting nationwide epidemiological surveillance platforms with strict data accuracy, multi-tier
-              regional access, and reporting.
-            </p>
-            <div class="service-tags">
-              <span class="tag">Health Informatics</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">REST API</span>
-            </div>
-          </article>
-
-          <article class="service-card" data-reveal>
-            <span class="card-index">03</span>
-            <div class="service-card-art">
-              <img src="images/fieldtrack.webp" alt="Enterprise POS & SaaS" loading="lazy" decoding="async">
-            </div>
-            <h3 class="service-card-title">Enterprise POS &amp; SaaS</h3>
-            <p class="service-card-desc">
-              Building real-time point-of-sale inventory engines, automated financial reports, thermal print
-              integration, and collaboration tools.
-            </p>
-            <div class="service-tags">
-              <span class="tag">Next.js</span>
               <span class="tag">Node.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MySQL</span>
               <span class="tag">Redis</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="card-index">02</span>
+            <h3 class="service-card-title">Enterprise ERP, POS &amp; E-Commerce</h3>
+            <p class="service-card-desc">
+              Building and troubleshooting complex ordering flows, invoicing modules, inventory deduction engines,
+              supplier ledgers, and real-time operational dashboards.
+            </p>
+            <div class="service-tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">Vue.js</span>
+              <span class="tag">Angular</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">WebSocket</span>
+              <span class="tag">Sentry</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="card-index">03</span>
+            <h3 class="service-card-title">Public-Sector &amp; Healthcare Platforms</h3>
+            <p class="service-card-desc">
+              Delivering nationwide epidemiological surveillance, mass-intervention reporting, and logistics systems
+              with multi-tier regional access and strict data validation.
+            </p>
+            <div class="service-tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">CakePHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">GIS</span>
+              <span class="tag">Data Validation</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         Experience Section — Career Timeline (from CV)
-         ========================================================================= -->
+    <!-- 03 / Work Experience -->
     <section class="section experience" id="experience">
       <div class="container">
         <div class="section-marker" data-index="03" data-label="Experience"></div>
 
         <div class="exp-header">
-          <h2 class="display-title">
-            <span class="title-line">Work</span>
-            <span class="title-line title-line--accent">Experience</span>
-          </h2>
+          <h2 class="display-title">Work Experience</h2>
           <p class="exp-header-desc">
-            Career timeline across retail, ERP, logistics, and government systems.
+            Engineering roles across retail E-Commerce, ERP, national logistics, and public health systems.
           </p>
         </div>
 
         <div class="exp-timeline">
-
-          <!-- Company: Alturian -->
-          <article class="exp-entry" data-reveal>
+          <!-- Alturian -->
+          <article class="exp-entry">
             <div class="exp-company-row">
               <span class="exp-company">Alturian</span>
               <span class="exp-company-period">Jun 2024 &ndash; Present</span>
             </div>
 
-            <div class="exp-role">
-              <div class="exp-role-head">
-                <h3 class="exp-role-title">Software Engineer Specialist</h3>
-                <span class="exp-period">Apr 2026 &ndash; Present</span>
+            <div class="exp-roles-col">
+              <div class="exp-role">
+                <div class="exp-role-head">
+                  <h3 class="exp-role-title">Software Engineer Specialist</h3>
+                  <span class="exp-period">Apr 2026 &ndash; Present</span>
+                </div>
+                <div class="exp-stack">Stack: Laravel, PHP, Vue.js, Angular, WebSocket, Sentry, Git</div>
+                <ul class="exp-list">
+                  <li>Own complex issues and enhancements across E-Commerce, ERP, Merchandising, and HRIS systems, with primary ownership of E-Commerce.</li>
+                  <li>Resolved and enhanced 29 E-Commerce issues within 5 working days, covering complex ordering flows and improving production readiness ahead of schedule.</li>
+                  <li>Contribute to major retail projects serving operations in Japan, Myanmar, and Indonesia.</li>
+                  <li>Automate manual operational processes to improve efficiency across business workflows.</li>
+                  <li>Analyze complex business and technical cases, recommend implementation approaches, and mentor junior developers on code quality and safer solutions.</li>
+                  <li>Provide debugging and troubleshooting support for live systems in collaboration with business users.</li>
+                </ul>
               </div>
-              <div class="exp-stack">Stack: Laravel, PHP, Vue.js, Angular, WebSocket, Sentry, Git</div>
-              <ul class="exp-list">
-                <li>Own complex issues and enhancements across E-Commerce, ERP, Merchandising, and HRIS systems, with primary ownership of E-Commerce.</li>
-                <li>Resolved and enhanced 29 E-Commerce issues within 5 working days, covering complex ordering flows and improving production readiness ahead of schedule.</li>
-                <li>Contribute to major retail projects serving operations in Japan, Myanmar, and Indonesia.</li>
-                <li>Automate manual operational processes to improve efficiency across business workflows.</li>
-                <li>Analyze complex business and technical cases, recommend implementation approaches, and mentor junior developers on code quality and safer solutions.</li>
-                <li>Provide debugging and troubleshooting support for live systems in collaboration with business users.</li>
-              </ul>
-            </div>
 
-            <div class="exp-role">
-              <div class="exp-role-head">
-                <h3 class="exp-role-title">Software Engineer</h3>
-                <span class="exp-period">Apr 2025 &ndash; Mar 2026</span>
+              <div class="exp-role">
+                <div class="exp-role-head">
+                  <h3 class="exp-role-title">Software Engineer</h3>
+                  <span class="exp-period">Apr 2025 &ndash; Mar 2026</span>
+                </div>
+                <div class="exp-stack">Stack: Laravel, PHP, Vue.js, Angular, Redis, PostgreSQL, Frontend UI integration</div>
+                <ul class="exp-list">
+                  <li>Primary developer for 8 major modules and support for 2 more across Invoicing, Supplier Deposit, Supplier Loan, and ERP systems.</li>
+                  <li>Optimized a report query over approximately 24 million invoice-item records, reducing execution time from about 192 seconds to 8&ndash;12 seconds.</li>
+                  <li>Refactored existing modules for readability and maintainability, so other developers can continue and extend them faster.</li>
+                  <li>Introduced safer coding practices for model relationships and data access, preventing runtime errors when related data is missing.</li>
+                  <li>Moved heavy export operations to asynchronous Laravel Jobs, keeping the application responsive during long-running processes.</li>
+                </ul>
               </div>
-              <div class="exp-stack">Stack: Laravel, PHP, Vue.js, Angular, Redis, PostgreSQL, Frontend UI integration</div>
-              <ul class="exp-list">
-                <li>Primary developer for 8 major modules and support for 2 more across Invoicing, Supplier Deposit, Supplier Loan, and ERP systems.</li>
-                <li>Optimized a report query over approximately 24 million invoice-item records, reducing execution time from about 192 seconds to 8-12 seconds.</li>
-                <li>Refactored existing modules for readability and maintainability, so other developers can continue and extend them faster.</li>
-                <li>Introduced safer coding practices for model relationships and data access, preventing runtime errors when related data is missing.</li>
-                <li>Moved heavy export operations to asynchronous Laravel Jobs, keeping the application responsive during long-running processes.</li>
-              </ul>
-            </div>
 
-            <div class="exp-role">
-              <div class="exp-role-head">
-                <h3 class="exp-role-title">Junior Software Engineer</h3>
-                <span class="exp-period">Jun 2024 &ndash; Mar 2025</span>
+              <div class="exp-role">
+                <div class="exp-role-head">
+                  <h3 class="exp-role-title">Junior Software Engineer</h3>
+                  <span class="exp-period">Jun 2024 &ndash; Mar 2025</span>
+                </div>
+                <div class="exp-stack">Stack: Laravel, Angular, Vue.js, WebSocket, Sentry, SQL</div>
+                <ul class="exp-list">
+                  <li>Maintained and enhanced an ordering system used by approximately 400&ndash;500 users with Laravel, Angular, and Vue.js.</li>
+                  <li>Replaced long polling with WebSocket-based communication in Live Chat and Call features for more efficient real-time interaction.</li>
+                  <li>Investigated and resolved HTTP 500 errors, application errors, and business-logic issues across ordering workflows.</li>
+                  <li>Improved reliability with safer try-catch error handling and Sentry for error tracking and monitoring.</li>
+                  <li>Delivered bug fixes and feature requests on a regular basis, supporting continuous improvement of the ordering platform.</li>
+                  <li>Employee of the Month: August 2024 and January 2025.</li>
+                </ul>
               </div>
-              <div class="exp-stack">Stack: Laravel, Angular, Vue.js, WebSocket, Sentry, SQL</div>
-              <ul class="exp-list">
-                <li>Maintained and enhanced an ordering system used by approximately 400-500 users with Laravel, Angular, and Vue.js.</li>
-                <li>Replaced long polling with WebSocket-based communication in Live Chat and Call features for more efficient real-time interaction.</li>
-                <li>Investigated and resolved HTTP 500 errors, application errors, and business-logic issues across ordering workflows.</li>
-                <li>Improved reliability with safer try-catch error handling and Sentry for error tracking and monitoring.</li>
-                <li>Delivered bug fixes and feature requests on a regular basis, supporting continuous improvement of the ordering platform.</li>
-                <li>Employee of the Month: August 2024 and January 2025.</li>
-              </ul>
             </div>
           </article>
 
-          <!-- Company: PT Zamasco Mitra Solusindo -->
-          <article class="exp-entry" data-reveal>
+          <!-- PT Zamasco Mitra Solusindo -->
+          <article class="exp-entry">
             <div class="exp-company-row">
               <span class="exp-company">PT Zamasco Mitra Solusindo</span>
               <span class="exp-company-period">Jun 2023 &ndash; May 2024</span>
             </div>
-            <div class="exp-role">
-              <div class="exp-role-head">
-                <h3 class="exp-role-title">Fullstack Developer</h3>
-                <span class="exp-period">Jun 2023 &ndash; May 2024</span>
+            <div class="exp-roles-col">
+              <div class="exp-role">
+                <div class="exp-role-head">
+                  <h3 class="exp-role-title">Fullstack Developer</h3>
+                  <span class="exp-period">Jun 2023 &ndash; May 2024</span>
+                </div>
+                <div class="exp-stack">Stack: Laravel, PHP, Redis, REST API, SQL</div>
+                <ul class="exp-list">
+                  <li>Primary developer of a Warehouse Management System (WMS) supporting nationwide logistics operations for BNPB, covering courier management, item scanning, shipment tracking, inventory, and stock replenishment.</li>
+                  <li>Optimized database queries and data upload processes for nationwide inventory data and high-volume concurrent uploads from Ministry users.</li>
+                  <li>Integrated REST/JSON APIs with BNPB monitoring systems to provide equipment monitoring dashboards.</li>
+                  <li>Built a disease reporting information system for the Ministry of Health (dengue fever and helminthiasis) with dashboards, reporting workflows, and offline data entry, processing about 15,000 reports per month.</li>
+                  <li>Strengthened application security after identifying SQL injection risks, by improving validation and data handling across the codebase.</li>
+                  <li>Deployed applications to servers and maintained infrastructure using Redis and server-side configuration.</li>
+                  <li>Co-developed a real-time vote-recording application for a political organization using Laravel, with secure storage and real-time processing of voting data.</li>
+                </ul>
               </div>
-              <div class="exp-stack">Stack: Laravel, PHP, Redis, REST API, SQL</div>
-              <ul class="exp-list">
-                <li>Primary developer of a Warehouse Management System (WMS) supporting nationwide logistics operations for BNPB, covering courier management, item scanning, shipment tracking, inventory, and stock replenishment.</li>
-                <li>Optimized database queries and data upload processes for nationwide inventory data and high-volume concurrent uploads from Ministry users.</li>
-                <li>Integrated REST/JSON APIs with BNPB monitoring systems to provide equipment monitoring dashboards.</li>
-                <li>Built a disease reporting information system for the Ministry of Health (dengue fever and helminthiasis) with dashboards, reporting workflows, and offline data entry, processing about 15,000 reports per month.</li>
-                <li>Strengthened application security after identifying SQL injection risks, by improving validation and data handling across the codebase.</li>
-                <li>Deployed applications to servers and maintained infrastructure using Redis and server-side configuration.</li>
-                <li>Co-developed a real-time vote-recording application for a political organization using Laravel, with secure storage and real-time processing of voting data.</li>
-              </ul>
             </div>
           </article>
 
-          <!-- Company: PT Immobi Solusi Prima -->
-          <article class="exp-entry" data-reveal>
+          <!-- PT Immobi Solusi Prima -->
+          <article class="exp-entry">
             <div class="exp-company-row">
               <span class="exp-company">PT Immobi Solusi Prima</span>
               <span class="exp-company-period">Jul 2022 &ndash; Jan 2023</span>
             </div>
-            <div class="exp-role">
-              <div class="exp-role-head">
-                <h3 class="exp-role-title">Backend Developer (Internship)</h3>
-                <span class="exp-period">Jul 2022 &ndash; Jan 2023</span>
+            <div class="exp-roles-col">
+              <div class="exp-role">
+                <div class="exp-role-head">
+                  <h3 class="exp-role-title">Backend Developer (Internship)</h3>
+                  <span class="exp-period">Jul 2022 &ndash; Jan 2023</span>
+                </div>
+                <div class="exp-stack">Stack: Node.js, AdonisJS, Express.js, Next.js, PostgreSQL, Nginx, Git, CI/CD</div>
+                <ul class="exp-list">
+                  <li>Built and maintained 10&ndash;15 REST API endpoints (JSON) for an internal Task Management System used by 10&ndash;50 users: authentication, Kanban CRUD, dashboard, and master data.</li>
+                  <li>Optimized retrieval of the latest Kanban state, cutting response time from about 2 seconds to milliseconds in the tested implementation.</li>
+                  <li>Contributed to the backend of an ERP invoicing module.</li>
+                  <li>Supported staging and production deployments and resolved deployment issues within the same working day.</li>
+                </ul>
               </div>
-              <div class="exp-stack">Stack: Node.js, AdonisJS, Express.js, Next.js, PostgreSQL, Nginx, Git, CI/CD</div>
-              <ul class="exp-list">
-                <li>Built and maintained 10-15 REST API endpoints (JSON) for an internal Task Management System used by 10-50 users: authentication, Kanban CRUD, dashboard, and master data.</li>
-                <li>Optimized retrieval of the latest Kanban state, cutting response time from about 2 seconds to milliseconds in the tested implementation.</li>
-                <li>Contributed to the backend of an ERP invoicing module.</li>
-                <li>Supported staging and production deployments and resolved deployment issues within the same working day.</li>
-              </ul>
             </div>
           </article>
         </div>
 
-        <!-- Education & Certifications -->
-        <div class="exp-meta" data-reveal>
+        <div class="exp-meta">
           <div class="exp-meta-block">
             <div class="exp-meta-title">Education</div>
             <div class="exp-meta-row">
               <span class="exp-meta-name">University of Siber Asia</span>
-              <span class="exp-meta-detail">Bachelor's Degree (S1) in Information System &mdash; Jan 2025 &ndash; Present (Currently Enrolled)</span>
+              <span class="exp-meta-detail">Bachelor's Degree (S1) in Information Systems &mdash; Jan 2025 &ndash; Present</span>
             </div>
             <div class="exp-meta-row">
               <span class="exp-meta-name">Wikrama Vocational High School</span>
               <span class="exp-meta-detail">Software Engineering &mdash; Jul 2020 &ndash; May 2023</span>
             </div>
           </div>
+
           <div class="exp-meta-block">
             <div class="exp-meta-title">Certifications &amp; Awards</div>
             <div class="exp-meta-row">
               <span class="exp-meta-name">BNSP</span>
-              <span class="exp-meta-detail">Software Engineering</span>
+              <span class="exp-meta-detail">Software Engineering Certification</span>
             </div>
             <div class="exp-meta-row">
               <span class="exp-meta-name">Certiport</span>
-              <span class="exp-meta-detail">IT Specialist</span>
+              <span class="exp-meta-detail">IT Specialist Certification</span>
             </div>
             <div class="exp-meta-row">
               <span class="exp-meta-name">Employee of the Month</span>
@@ -501,56 +450,45 @@
           </div>
         </div>
 
-        <p class="exp-languages">Languages: Indonesian &mdash; C1 Advanced &nbsp;|&nbsp; English &mdash; B1 Intermediate</p>
+        <p class="exp-languages">Languages: Indonesian (C1 Advanced) &middot; English (B1 Intermediate)</p>
       </div>
     </section>
 
-    <!-- =========================================================================
-         Portfolio Section — Deep Green Dossier
-         ========================================================================= -->
-    <section class="section section--deep portfolio" id="portfolio">
+    <!-- 04 / Selected Work -->
+    <section class="section portfolio" id="portfolio">
       <div class="container">
-        <div class="section-marker section-marker--deep" data-index="04" data-label="Portfolio"></div>
+        <div class="section-marker" data-index="04" data-label="Projects"></div>
 
         <div class="portfolio-header">
-          <h2 class="display-title">
-            <span class="title-line">Selected</span>
-            <span class="title-line title-line--bright">Portfolio</span>
-          </h2>
+          <h2 class="display-title">Selected Work</h2>
           <div class="portfolio-header-right">
             <p>
-              Check out my production-tested systems, government surveillance platforms, and enterprise solutions.
+              Production web platforms, national public-health surveillance systems, and mobile/PWA engineering tools.
             </p>
-            <div>
-              <a href="#contact" class="btn btn-solid">Start a Project</a>
-            </div>
           </div>
         </div>
 
-        <!-- Filter Pills -->
         <div class="filter-row" role="group" aria-label="Filter projects">
           <button class="filter-btn is-active" type="button" data-filter="all">All Projects (16)</button>
-          <button class="filter-btn" type="button" data-filter="healthtech">Healthcare &amp; Gov</button>
           <button class="filter-btn" type="button" data-filter="enterprise">Enterprise &amp; POS</button>
           <button class="filter-btn" type="button" data-filter="fullstack">Fullstack &amp; SaaS</button>
+          <button class="filter-btn" type="button" data-filter="healthtech">Healthcare &amp; Gov</button>
         </div>
 
-        <!-- Projects Grid -->
         <div class="projects-grid">
-
-          <!-- 00: Laci -->
-          <article class="project-card" data-category="fullstack" data-reveal>
+          <!-- 01: Laci -->
+          <article class="project-card is-featured" data-category="fullstack">
             <div class="project-thumb">
               <span class="project-chip">Mobile Vault &amp; Security</span>
-              <img src="images/laci-vault.webp" alt="Laci Offline Personal Vault and Encrypted Notes React Native App" loading="lazy" decoding="async">
+              <img src="images/laci-vault.webp" alt="Laci Offline Personal Vault and Encrypted Notes App" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
               <h3 class="project-title">Laci &mdash; Offline Personal Vault &amp; Encrypted Notes App</h3>
               <p class="project-desc">
-                Aplikasi mobile React Native bergaya iOS clean (offline-first) untuk menyimpan data pribadi, kredensial,
-                nomor rekening bank, kartu, dan catatan terstruktur. Dilindungi PIN 6 digit &amp; Biometrik, enkripsi lokal
-                AES-256-GCM + modul native Android PBKDF2-HMAC-SHA256 (80.000 iterasi), kategori kustom adaptif, auto-lock,
-                proteksi screenshot, cadangan terenkripsi .laci, serta impor massal CSV.
+                Offline-first React Native mobile vault for storing personal records, credentials, bank accounts,
+                cards, and structured notes. Secured with a 6-digit PIN &amp; biometrics, local AES-256-GCM encryption +
+                native Android PBKDF2-HMAC-SHA256 (80,000 iterations), custom categories, auto-lock, screenshot
+                protection, encrypted .laci backups, and bulk CSV import.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">React Native</span>
@@ -559,15 +497,13 @@
                 <span class="tag tag--mono">AES-256-GCM</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 01: SplitStruk -->
-          <article class="project-card" data-category="fullstack enterprise" data-reveal>
+          <!-- 02: SplitStruk -->
+          <article class="project-card" data-category="fullstack enterprise">
             <div class="project-thumb">
               <span class="project-chip">AI OCR &amp; Fintech PWA</span>
               <img src="images/splitstruk.webp" alt="SplitStruk Receipt OCR and Precision Split Bill PWA" loading="lazy" decoding="async">
@@ -575,9 +511,10 @@
             <div class="project-info">
               <h3 class="project-title">SplitStruk &mdash; AI Receipt OCR &amp; Precision Split-Bill PWA</h3>
               <p class="project-desc">
-                Aplikasi PWA bergaya iOS untuk scan struk belanja &amp; restoran (Hybrid Gemini Vision + Tesseract.js lokal),
-                edit item/harga/pajak/diskon, patungan multi-orang dengan pembagian integer IDR presisi tanpa selisih Rp1,
-                tracking status lunas, upload QRIS, serta link tagihan &amp; rekap WhatsApp siap bagikan.
+                Mobile-first PWA for scanning retail and restaurant receipts using hybrid Gemini Vision + local
+                Tesseract.js OCR. Supports line-item, tax, and discount editing, multi-person integer IDR split
+                calculations with zero Rp1 rounding discrepancy, payment status tracking, QRIS uploads, and shareable
+                WhatsApp bill summaries.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">Next.js</span>
@@ -586,25 +523,23 @@
                 <span class="tag tag--mono">SQLite</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 01: Abangku Driver -->
-          <article class="project-card" data-category="fullstack enterprise" data-reveal>
+          <!-- 03: Abangku Driver -->
+          <article class="project-card" data-category="fullstack enterprise">
             <div class="project-thumb">
               <span class="project-chip">PWA &amp; Live Maps</span>
-              <img src="images/abangku-driver.webp" alt="Abangku Driver Office Group Ordering PWA and Live GPS Tracking" loading="lazy" decoding="async">
+              <img src="images/abangku-driver.webp" alt="Abangku Driver Office Group Ordering PWA" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
               <h3 class="project-title">Abangku Driver &mdash; Office Group Ordering PWA &amp; Live Tracking</h3>
               <p class="project-desc">
-                Aplikasi PWA mobile-first untuk pemesanan titip makan &amp; barang kantor dalam 2 sesi harian dengan
-                pembagian 2 driver. Dilengkapi batching otomatis per warung, distribusi QRIS pedagang tanpa spam grup,
-                input harga massal + price memory, pelacakan GPS driver real-time, notifikasi sesi, dan panel Super Admin.
+                Mobile-first group ordering PWA managing two daily office meal and errand sessions across two drivers.
+                Features automatic merchant batching, direct merchant QRIS distribution, bulk pricing with price
+                memory, live Leaflet GPS driver tracking, session notifications, and an operations admin panel.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">Next.js</span>
@@ -613,15 +548,13 @@
                 <span class="tag tag--mono">Leaflet GPS</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 01: JasaKita -->
-          <article class="project-card" data-category="fullstack enterprise" data-reveal>
+          <!-- 04: JasaKita -->
+          <article class="project-card" data-category="fullstack enterprise">
             <div class="project-thumb">
               <span class="project-chip">Marketplace &amp; Mobile</span>
               <img src="images/jasakita.webp" alt="JasaKita Service Marketplace and Bidding Platform" loading="lazy" decoding="async">
@@ -629,8 +562,8 @@
             <div class="project-info">
               <h3 class="project-title">JasaKita &mdash; On-Demand Service Marketplace &amp; Bidding</h3>
               <p class="project-desc">
-                Platform marketplace on-demand untuk jasa spesifik dengan sistem request dan lelang penawaran (bidding)
-                real-time antar mitra. Terintegrasi dengan aplikasi mobile Android untuk pelanggan dan mitra kerja.
+                On-demand service marketplace featuring structured customer requests and real-time partner price
+                bidding over WebSockets, integrated with Android apps for both customers and service partners.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">Laravel</span>
@@ -639,15 +572,13 @@
                 <span class="tag tag--mono">Capacitor</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 01: MuslimApps -->
-          <article class="project-card" data-category="fullstack" data-reveal>
+          <!-- 05: MuslimApps -->
+          <article class="project-card" data-category="fullstack">
             <div class="project-thumb">
               <span class="project-chip">Mobile &amp; API Integration</span>
               <img src="images/muslimapps.webp" alt="MuslimApps Mobile App Quran and Prayer Times" loading="lazy" decoding="async">
@@ -655,8 +586,9 @@
             <div class="project-info">
               <h3 class="project-title">MuslimApps &mdash; Islamic Companion &amp; Quranic Mobile App</h3>
               <p class="project-desc">
-                Aplikasi mobile ibadah Muslim modern dengan fitur jadwal sholat akurat standar Kemenag, kompas arah
-                kiblat, tasbih digital, serta Al-Qur'an 114 surah lengkap dengan transliterasi, terjemahan, dan audio murottal via integrasi RESTful API.
+                Mobile Islamic companion delivering Kemenag-calibrated prayer schedules, Qibla compass, digital tasbih,
+                and the complete 114-surah Quran with transliteration, Indonesian/English translation, and audio
+                recitation via REST APIs.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">React Native</span>
@@ -665,174 +597,162 @@
                 <span class="tag tag--mono">Mobile App</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 02: Sijukut / JukutTaman -->
-          <article class="project-card" data-category="fullstack enterprise" data-reveal>
+          <!-- 06: JukutTaman -->
+          <article class="project-card" data-category="fullstack enterprise">
             <div class="project-thumb">
               <span class="project-chip">E-Commerce &amp; Tool</span>
-              <img src="images/sijukut.webp" alt="JukutTaman SiJukut Lawn Estimator" loading="lazy" decoding="async">
+              <img src="images/sijukut.webp" alt="JukutTaman SiJukut Lawn Cost Estimator" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
               <h3 class="project-title">JukutTaman (SiJukut) &mdash; Lawn Supply &amp; Dynamic Cost Estimator</h3>
               <p class="project-desc">
-                Platform e-commerce dan kalkulator estimasi biaya rumput taman interaktif dengan slider luas area
-                dinamis, pemilihan varietas rumput, kalkulasi jasa tanam, dan direct WhatsApp order integration.
+                E-commerce storefront and interactive lawn installation cost estimator with dynamic area sliders, grass
+                variety selection, labor calculation, and direct WhatsApp order checkout.
               </p>
               <div class="project-tags">
-                <span class="tag tag--mono">Laravel / Next.js</span>
-                <span class="tag tag--mono">TailwindCSS</span>
-                <span class="tag tag--mono">Dynamic Calculator</span>
+                <span class="tag tag--mono">Laravel</span>
+                <span class="tag tag--mono">Next.js</span>
+                <span class="tag tag--mono">Tailwind CSS</span>
                 <span class="tag tag--mono">WhatsApp API</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 01: Siarvi -->
-          <article class="project-card" data-category="healthtech" data-reveal>
+          <!-- 07: Siarvi -->
+          <article class="project-card" data-category="healthtech">
             <div class="project-thumb">
               <span class="project-chip">Gov / Healthtech</span>
-              <img src="images/siarvi.webp" alt="Siarvi Arbovirosis DBD" loading="lazy" decoding="async">
+              <img src="images/siarvi.webp" alt="Siarvi National Dengue Surveillance Platform" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">Siarvi - Surveilans Penyakit DBD Kemenkes</h3>
+              <h3 class="project-title">Siarvi &mdash; National Dengue Surveillance Platform (Kemenkes RI)</h3>
               <p class="project-desc">
-                Platform surveilans epidemiologi Kemenkes RI untuk pemantauan dan pengendalian penyebaran Arbovirosis
-                skala nasional.
+                Nationwide epidemiological surveillance platform for the Ministry of Health of Indonesia (Kemenkes RI)
+                to monitor, map, and control Arbovirosis (dengue) outbreaks across regional health offices.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">CakePHP</span>
                 <span class="tag tag--mono">MySQL</span>
-                <span class="tag tag--mono">GIS Region</span>
+                <span class="tag tag--mono">GIS Mapping</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 02: SiPTM -->
-          <article class="project-card" data-category="healthtech" data-reveal>
+          <!-- 08: SiPTM -->
+          <article class="project-card" data-category="healthtech">
             <div class="project-thumb">
               <span class="project-chip">Gov / Healthtech</span>
-              <img src="images/siptm.webp" alt="SiPTM Diabetes" loading="lazy" decoding="async">
+              <img src="images/siptm.webp" alt="SiPTM Non-Communicable Disease Risk Monitoring" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">SiPTM - Monitoring Faktor Risiko Diabetes</h3>
+              <h3 class="project-title">SiPTM &mdash; Non-Communicable Disease Risk Monitoring</h3>
               <p class="project-desc">
-                Platform monitoring skrining faktor risiko penyakit tidak menular (diabetes &amp; hipertensi)
-                terintegrasi puskesmas.
+                Regional health screening and surveillance system tracking diabetes, hypertension, and non-communicable
+                disease risk factors across integrated community health centers (Puskesmas).
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">CakePHP</span>
                 <span class="tag tag--mono">MySQL</span>
-                <span class="tag tag--mono">Analytics</span>
+                <span class="tag tag--mono">Health Analytics</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 03: FieldTrack -->
-          <article class="project-card" data-category="fullstack" data-reveal>
+          <!-- 09: FieldTrack -->
+          <article class="project-card" data-category="fullstack">
             <div class="project-thumb">
               <span class="project-chip">SaaS / Fullstack</span>
-              <img src="images/fieldtrack.webp" alt="FieldTrack Task Management" loading="lazy" decoding="async">
+              <img src="images/fieldtrack.webp" alt="FieldTrack Team Task and Operations Hub" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">FieldTrack - Team Task &amp; Operations Hub</h3>
+              <h3 class="project-title">FieldTrack &mdash; Team Task &amp; Operations Hub</h3>
               <p class="project-desc">
-                Aplikasi manajemen tugas kolaboratif tim lapangan dengan kanban board real-time, time tracking, dan
-                granular permissions.
+                Collaborative task and field operations management platform with real-time Kanban boards, activity time
+                tracking, and role-based access control.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">Next.js</span>
                 <span class="tag tag--mono">AdonisJS</span>
                 <span class="tag tag--mono">TypeScript</span>
+                <span class="tag tag--mono">PostgreSQL</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 04: Farmakope -->
-          <article class="project-card" data-category="healthtech" data-reveal>
+          <!-- 10: Farmalkes -->
+          <article class="project-card" data-category="healthtech">
             <div class="project-thumb">
               <span class="project-chip">Gov / Standards</span>
-              <img src="images/farmakope.webp" alt="Farmakope Indonesia" loading="lazy" decoding="async">
+              <img src="images/farmakope.webp" alt="Farmalkes Electronic Indonesian Pharmacopoeia Portal" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">Farmalkes - Elektronik Suplemen Farmakope</h3>
+              <h3 class="project-title">Farmalkes &mdash; Electronic Indonesian Pharmacopoeia Portal</h3>
               <p class="project-desc">
-                Portal dokumen standarisasi mutu sediaan farmasi dan regulasi bahan baku obat Kementerian Kesehatan RI.
+                Official digital publication and regulatory archive portal for pharmaceutical quality standards and raw
+                material monographs under the Ministry of Health of Indonesia.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">CakePHP</span>
                 <span class="tag tag--mono">PostgreSQL</span>
-                <span class="tag tag--mono">Archive</span>
+                <span class="tag tag--mono">Document Archive</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 05: E-FILCA -->
-          <article class="project-card" data-category="healthtech" data-reveal>
+          <!-- 11: E-FILCA -->
+          <article class="project-card" data-category="healthtech">
             <div class="project-thumb">
               <span class="project-chip">Gov / Health</span>
-              <img src="images/efilca.webp" alt="E-FILCA POPM" loading="lazy" decoding="async">
+              <img src="images/efilca.webp" alt="E-FILCA Helminthiasis Mass-Drug Aggregation" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">E-FILCA - Agregasi POPM Kecacingan</h3>
+              <h3 class="project-title">E-FILCA &mdash; National Helminthiasis Mass-Drug Aggregation</h3>
               <p class="project-desc">
-                Sistem agregasi pemberian obat pencegahan massal (POPM) kecacingan nasional untuk pemantauan intervensi
-                anak sekolah.
+                National reporting and data-validation platform aggregating preventive mass drug administration (POPM)
+                coverage for school-age helminthiasis interventions.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">Laravel</span>
                 <span class="tag tag--mono">MySQL</span>
-                <span class="tag tag--mono">Validation</span>
+                <span class="tag tag--mono">Data Validation</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 06: Cafe POS -->
-          <article class="project-card" data-category="enterprise" data-reveal>
+          <!-- 12: Cafe POS -->
+          <article class="project-card" data-category="enterprise">
             <div class="project-thumb">
               <span class="project-chip">Retail POS</span>
-              <img src="images/cafe.webp" alt="Cafe POS System" loading="lazy" decoding="async">
+              <img src="images/cafe.webp" alt="Cafe Cashier and Ingredient Inventory POS" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">Cafe Cashier &amp; Stock Inventory POS</h3>
+              <h3 class="project-title">Cafe Cashier &amp; Ingredient Inventory POS</h3>
               <p class="project-desc">
-                Aplikasi kasir coffee shop dengan pemotongan stok bahan baku otomatis, display kitchen order, dan
-                pelaporan omzet.
+                Coffee shop point-of-sale system featuring automated recipe-level raw ingredient stock deduction,
+                kitchen order display, thermal receipt printing, and daily revenue reconciliation.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">Laravel</span>
@@ -840,24 +760,22 @@
                 <span class="tag tag--mono">Thermal Print</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 07: Inalog -->
-          <article class="project-card" data-category="enterprise" data-reveal>
+          <!-- 13: Inalog -->
+          <article class="project-card" data-category="enterprise">
             <div class="project-thumb">
               <span class="project-chip">Logistics</span>
-              <img src="images/inalog.webp" alt="Inalog Logistics" loading="lazy" decoding="async">
+              <img src="images/inalog.webp" alt="Inalog Enterprise Warehouse and Logistics System" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">Inalog - Logistik &amp; Pergudangan</h3>
+              <h3 class="project-title">Inalog &mdash; Enterprise Warehouse &amp; Logistics System</h3>
               <p class="project-desc">
-                Sistem pergudangan enterprise untuk pelacakan pergerakan barang, servis peralatan, dan otomasi alur
-                requisition.
+                Enterprise warehouse management system tracking stock movements, equipment maintenance lifecycles, item
+                scanning, and multi-stage requisition approvals.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">CakePHP</span>
@@ -865,24 +783,22 @@
                 <span class="tag tag--mono">Asset Tracking</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 08: Pengaduan Wikrama -->
-          <article class="project-card" data-category="fullstack" data-reveal>
+          <!-- 14: Grievance Portal -->
+          <article class="project-card" data-category="fullstack">
             <div class="project-thumb">
               <span class="project-chip">Public Service</span>
-              <img src="images/pemas-2.webp" alt="Pengaduan Siswa" loading="lazy" decoding="async">
+              <img src="images/pemas-2.webp" alt="Public and Student Grievance Ticketing Portal" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">Sistem Pengaduan Aspirasi Siswa &amp; Warga</h3>
+              <h3 class="project-title">Public &amp; Student Grievance Ticketing Portal</h3>
               <p class="project-desc">
-                Portal aspirasi transparan dengan tracking tiket status real-time, enkripsi lampiran dokumen, dan panel
-                moderasi.
+                Transparent public grievance and aspiration portal with real-time ticket status tracking, encrypted
+                document attachments, and a moderation workflow dashboard.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">Laravel</span>
@@ -890,49 +806,45 @@
                 <span class="tag tag--mono">Ticketing</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 09: Barber POS -->
-          <article class="project-card" data-category="enterprise" data-reveal>
+          <!-- 15: Barbershop POS -->
+          <article class="project-card" data-category="enterprise">
             <div class="project-thumb">
               <span class="project-chip">Retail POS</span>
-              <img src="images/barber.webp" alt="Barbershop POS" loading="lazy" decoding="async">
+              <img src="images/barber.webp" alt="Barbershop POS and Commission System" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">Barbershop Cashier &amp; Booking Management</h3>
+              <h3 class="project-title">Barbershop POS, Queue &amp; Staff Commission System</h3>
               <p class="project-desc">
-                Aplikasi kasir multi-layanan dan komisi kapster dengan antrean treatment rambut dan rekap transaksi
-                harian.
+                Multi-service barbershop point-of-sale system managing live chair queues, automated barber commission
+                calculations, and end-of-day financial summaries.
               </p>
               <div class="project-tags">
-                <span class="tag tag--mono">PHP Native</span>
+                <span class="tag tag--mono">PHP</span>
                 <span class="tag tag--mono">MySQL</span>
-                <span class="tag tag--mono">Commissions</span>
+                <span class="tag tag--mono">Commission Engine</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
 
-          <!-- 10: Perpustakaan -->
-          <article class="project-card" data-category="enterprise" data-reveal>
+          <!-- 16: Digital Library -->
+          <article class="project-card" data-category="enterprise">
             <div class="project-thumb">
               <span class="project-chip">Info System</span>
-              <img src="images/perpus.webp" alt="Library System" loading="lazy" decoding="async">
+              <img src="images/perpus.webp" alt="Digital Library Circulation and Barcode System" loading="lazy" decoding="async">
             </div>
             <div class="project-info">
-              <h3 class="project-title">Digital Library Circulation System</h3>
+              <h3 class="project-title">Digital Library Circulation &amp; Barcode System</h3>
               <p class="project-desc">
-                Sistem sirkulasi peminjaman buku digital, kartu barcode anggota, dan perhitungan denda keterlambatan
-                otomatis.
+                Library catalog and circulation management system with barcode member cards, borrowing/return
+                workflows, and automated overdue fine calculation.
               </p>
               <div class="project-tags">
                 <span class="tag tag--mono">Laravel</span>
@@ -940,9 +852,7 @@
                 <span class="tag tag--mono">Barcode Scan</span>
               </div>
               <div class="project-action">
-                <button class="btn-explore" type="button">
-                  View Full Details &nearr;
-                </button>
+                <button class="btn-explore" type="button">View Details &rarr;</button>
               </div>
             </div>
           </article>
@@ -950,22 +860,17 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         Contact Section — Green Band
-         ========================================================================= -->
-    <section class="section band contact" id="contact">
+    <!-- 05 / Contact -->
+    <section class="section contact" id="contact">
       <div class="container">
-        <div class="section-marker section-marker--band" data-index="05" data-label="Contact"></div>
+        <div class="section-marker" data-index="05" data-label="Contact"></div>
 
         <div class="contact-layout">
-
-          <div class="contact-left" data-reveal>
-            <h2 class="display-title display-title--band">
-              LET'S TALK.
-            </h2>
+          <div class="contact-left">
+            <h2 class="display-title">Get in Touch</h2>
             <p class="contact-desc">
-              Have a project, full-time engineering opportunity, or contract role? Let’s connect and create something
-              impactful together.
+              Open to full-time Software Engineer roles (WFO Jabodetabek) and backend or fullstack engineering
+              engagements.
             </p>
 
             <div class="email-panel">
@@ -973,7 +878,7 @@
                 <div class="email-label">Direct Email</div>
                 <div class="email-val">pajarr2302@gmail.com</div>
               </div>
-              <button class="btn btn-solid btn-copy-email" type="button" data-email="pajarr2302@gmail.com">
+              <button class="btn btn-outline btn-copy-email" type="button" data-email="pajarr2302@gmail.com">
                 Copy Email
               </button>
             </div>
@@ -982,75 +887,62 @@
               <a href="https://github.com/pajarrrs" target="_blank" rel="noopener noreferrer" class="social-pill">
                 GitHub &nearr;
               </a>
-              <a href="https://www.linkedin.com/in/pajar-09a1a023b/" target="_blank" rel="noopener noreferrer"
-                class="social-pill">
+              <a href="https://www.linkedin.com/in/pajar-09a1a023b/" target="_blank" rel="noopener noreferrer" class="social-pill">
                 LinkedIn &nearr;
               </a>
-              <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="social-pill" download>
+              <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="social-pill" data-cv-link download>
                 Download CV &nearr;
               </a>
-              <a href="https://maps.app.goo.gl/Sb3VEU3VkPKwnbyFA" target="_blank" class="social-pill">
-                Bogor, ID
+              <a href="https://maps.app.goo.gl/Sb3VEU3VkPKwnbyFA" target="_blank" rel="noopener noreferrer" class="social-pill">
+                Bogor, ID &nearr;
               </a>
             </div>
           </div>
 
-          <!-- Direct Inquiry Form -->
-          <div class="contact-form-card" data-reveal>
+          <div class="contact-form-card">
             <form id="contactForm">
               <div class="form-group">
-                <label class="form-label" for="senderName">Your Name</label>
-                <input type="text" id="senderName" name="name" class="form-input" placeholder="e.g. Alex Johnson"
-                  required>
+                <label class="form-label" for="senderName">Name</label>
+                <input type="text" id="senderName" name="name" class="form-input" placeholder="Your name" required>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="senderEmail">Email Address</label>
-                <input type="email" id="senderEmail" name="email" class="form-input" placeholder="alex@company.com"
-                  required>
+                <label class="form-label" for="senderEmail">Email</label>
+                <input type="email" id="senderEmail" name="email" class="form-input" placeholder="you@company.com" required>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="senderMessage">Message</label>
-                <textarea id="senderMessage" name="message" class="form-input"
-                  placeholder="Tell me about your project or role..." required></textarea>
+                <textarea id="senderMessage" name="message" class="form-input" placeholder="Role details, project scope, or inquiry..." required></textarea>
               </div>
 
               <input type="text" name="company" class="form-input form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
               <button type="submit" class="btn btn-solid btn-submit">
-                Send Message &nearr;
+                Send Message
               </button>
             </form>
           </div>
-
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =========================================================================
-       Footer
-       ========================================================================= -->
   <footer class="site-footer">
     <div class="container footer-row">
       <div class="footer-brand">
-        pajar<span>.engineer</span>
+        Pajar <span>&middot; Software Engineer</span>
       </div>
       <div class="footer-copy">
-        &copy; <span id="currentYear"></span> Pajar &bull; All Rights Reserved.
+        &copy; <span id="currentYear"></span> Pajar &middot; Bogor, Indonesia
       </div>
     </div>
   </footer>
 
-  <!-- =========================================================================
-       Interactive Project Modal
-       ========================================================================= -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
-      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
-        &times;
-      </button>
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close modal">&times;</button>
 
       <div class="modal-preview">
         <img id="modalImg" src="" alt="Project Preview">
@@ -1061,58 +953,21 @@
         <h3 class="modal-title" id="modalTitle">Project Title</h3>
         <p class="modal-desc" id="modalDesc">Project description...</p>
 
-        <div class="modal-stack-label">
-          Tech Stack &amp; Tools:
-        </div>
+        <div class="modal-stack-label">Stack &amp; Architecture</div>
         <div class="modal-chips" id="modalTechStack"></div>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       Toast Notification
-       ========================================================================= -->
-  <div class="toast" id="toastNotification" role="status">
-    <span class="toast-msg">Email copied to clipboard!</span>
-  </div>
-
-  <!-- =========================================================================
-       Interactive 3D Mascot Companion
-       ========================================================================= -->
-  <div class="mascot-companion" id="mascotCompanion" title="Interactive Mascot">
-    <div class="mascot-bubble" id="mascotBubble">Hello.</div>
-    <canvas id="mascotCanvas"></canvas>
+  <!-- Toast Notification -->
+  <div class="toast" id="toastNotification" role="status" aria-live="polite">
+    <span class="toast-msg">Email copied to clipboard</span>
   </div>
 
   <script>
     document.getElementById('currentYear').textContent = new Date().getFullYear();
   </script>
   <script src="js/main.js" defer></script>
-  <script>
-    // Defer 3D mascot until first user interaction or idle timeout to ensure 100% performance on critical path
-    (function () {
-      var loaded = false;
-      function initMascot() {
-        if (loaded) return;
-        loaded = true;
-        ['mousemove', 'touchstart', 'scroll', 'keydown'].forEach(function (e) {
-          window.removeEventListener(e, initMascot, { passive: true });
-        });
-        var sThree = document.createElement('script');
-        sThree.src = 'assets/vendor/three/three.min.js';
-        sThree.onload = function () {
-          var sMascot = document.createElement('script');
-          sMascot.src = 'js/mascot.js';
-          document.body.appendChild(sMascot);
-        };
-        document.body.appendChild(sThree);
-      }
-      ['mousemove', 'touchstart', 'scroll', 'keydown'].forEach(function (e) {
-        window.addEventListener(e, initMascot, { passive: true, once: true });
-      });
-      setTimeout(initMascot, 3500);
-    })();
-  </script>
 </body>
 
 </html>

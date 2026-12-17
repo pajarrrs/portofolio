@@ -1,150 +1,66 @@
 /**
- * iOS Liquid Glass Portfolio — Vanilla JS Controller
- * Zero dependencies. Smooth scroll-driven spring reveals, sliding pill nav,
- * interactive specular glass glare, 3D micro-tilt, and CMS synchronization.
+ * Pajar Portfolio — Minimalist Vanilla JS Controller
+ * Functional interactions only: active section nav, theme toggle, mobile menu,
+ * project category filter, accessible detail modal, CMS sync, and contact form.
  */
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-  const staticMode = new URLSearchParams(window.location.search).has('static');
-  if (staticMode) document.documentElement.classList.add('static-mode');
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML;
+  }
 
   /* ---------------------------------------------------------------------
-     1. Header scroll state + Sliding iOS Liquid Glass Nav Pill Indicator
+     1. Active Section Highlighting on Scroll
      --------------------------------------------------------------------- */
   const header = $('.site-header');
-  const navList = $('.nav-list');
   const navLinks = $$('.nav-link');
-  const desktopNavLinks = navList ? $$('.nav-link', navList) : [];
   const sections = $$('section[id]');
-  const mobileToggle = $('.mobile-menu-btn');
-  const mobileDrawer = $('.mobile-nav-drawer');
-
-  let navIndicator = null;
-  if (navList && !staticMode) {
-    navIndicator = document.createElement('span');
-    navIndicator.className = 'nav-indicator';
-    navIndicator.setAttribute('aria-hidden', 'true');
-    navList.appendChild(navIndicator);
-    navList.classList.add('has-indicator');
-  }
-
-  const moveNavIndicator = (targetLink) => {
-    if (!navIndicator || !navList || !targetLink) return;
-    const listRect = navList.getBoundingClientRect();
-    const linkRect = targetLink.getBoundingClientRect();
-    if (listRect.width === 0 || linkRect.width === 0) return;
-
-    const offsetLeft = linkRect.left - listRect.left - navList.clientLeft;
-    navIndicator.style.width = `${linkRect.width}px`;
-    navIndicator.style.transform = `translate3d(${offsetLeft}px, 0, 0)`;
-    navIndicator.classList.add('is-ready');
-  };
-
-  const syncActiveNavIndicator = () => {
-    const activeDesktopLink = desktopNavLinks.find((l) => l.classList.contains('active'));
-    if (activeDesktopLink) moveNavIndicator(activeDesktopLink);
-  };
-
-  if (navList && navIndicator) {
-    desktopNavLinks.forEach((link) => {
-      link.addEventListener('mouseenter', () => moveNavIndicator(link));
-    });
-    navList.addEventListener('mouseleave', syncActiveNavIndicator);
-  }
-
   let lastActiveId = '';
+  let ticking = false;
+
   const updateActiveSection = () => {
     if (!sections.length) return;
-    const probe = window.scrollY + (header ? header.offsetHeight : 0) + window.innerHeight * 0.35;
+    const probe = window.scrollY + (header ? header.offsetHeight : 56) + window.innerHeight * 0.28;
     let current = sections[0];
     sections.forEach((sec) => {
       if (sec.offsetTop <= probe) current = sec;
     });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
       current = sections[sections.length - 1];
     }
-
     if (current.id !== lastActiveId) {
       lastActiveId = current.id;
       navLinks.forEach((link) => {
-        const isActive = link.getAttribute('href') === `#${current.id}`;
-        link.classList.toggle('active', isActive);
+        link.classList.toggle('active', link.getAttribute('href') === `#${current.id}`);
       });
-      syncActiveNavIndicator();
     }
   };
 
-  /* ---------------------------------------------------------------------
-     2. Scroll Progress, Parallax Variables & RAF-Throttled Scroll Loop
-     --------------------------------------------------------------------- */
-  const progress = $('.scroll-progress');
-  let parallaxImgs = [];
-
-  const refreshParallaxTargets = () => {
-    parallaxImgs = $$('.service-card-art img, .project-thumb img');
-  };
-
-  const updateProgressAndParallax = () => {
-    const scrollY = window.scrollY;
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? Math.min(1, scrollY / max) : 0;
-
-    if (progress) {
-      progress.style.transform = `scaleX(${ratio})`;
-    }
-
-    if (!reduceMotion && !staticMode) {
-      doc.style.setProperty('--scroll-y', `${scrollY.toFixed(1)}px`);
-
-      const vh = window.innerHeight;
-      for (let i = 0; i < parallaxImgs.length; i++) {
-        const img = parallaxImgs[i];
-        const rect = img.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < vh) {
-          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-          const shift = Math.max(-12, Math.min(12, centerOffset * -18));
-          img.style.setProperty('--img-parallax', `${shift.toFixed(1)}px`);
-        }
-      }
-    }
-  };
-
-  let scrollTicking = false;
-  const onScroll = () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
     requestAnimationFrame(() => {
-      if (header) header.classList.toggle('scrolled', window.scrollY > 24);
-      updateProgressAndParallax();
       updateActiveSection();
-      scrollTicking = false;
+      ticking = false;
     });
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => {
-    updateProgressAndParallax();
-    syncActiveNavIndicator();
   }, { passive: true });
 
-  refreshParallaxTargets();
-  if (header) header.classList.toggle('scrolled', window.scrollY > 24);
-  updateProgressAndParallax();
   updateActiveSection();
-  // Re-sync pill position once fonts/layout settle
-  window.requestAnimationFrame(syncActiveNavIndicator);
 
   /* ---------------------------------------------------------------------
-     3. Mobile Drawer (with outside-click & Escape key dismissal)
+     2. Mobile Navigation Drawer
      --------------------------------------------------------------------- */
+  const mobileToggle = $('.mobile-menu-btn');
+  const mobileDrawer = $('.mobile-nav-drawer');
+
   if (mobileToggle && mobileDrawer) {
-    const closeMobileDrawer = () => {
+    const closeDrawer = () => {
       mobileDrawer.classList.remove('open');
       mobileToggle.setAttribute('aria-expanded', 'false');
     };
@@ -155,9 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileToggle.setAttribute('aria-expanded', String(open));
     });
 
-    $$('a', mobileDrawer).forEach((link) => {
-      link.addEventListener('click', closeMobileDrawer);
-    });
+    $$('a', mobileDrawer).forEach((link) => link.addEventListener('click', closeDrawer));
 
     document.addEventListener('click', (e) => {
       if (
@@ -165,19 +79,17 @@ document.addEventListener('DOMContentLoaded', () => {
         !mobileDrawer.contains(e.target) &&
         !mobileToggle.contains(e.target)
       ) {
-        closeMobileDrawer();
+        closeDrawer();
       }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
-        closeMobileDrawer();
-      }
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) closeDrawer();
     });
   }
 
   /* ---------------------------------------------------------------------
-     4. Theme Inversion Toggle (persisted + OS media query aware)
+     3. Light / Dark Theme Toggle
      --------------------------------------------------------------------- */
   const themeToggle = $('.theme-toggle');
   if (themeToggle) {
@@ -188,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
     syncPressed();
 
     themeToggle.addEventListener('click', () => {
-      root.classList.add('theme-transition');
       const inverted = root.getAttribute('data-theme') === 'inverted';
       if (inverted) {
         root.removeAttribute('data-theme');
@@ -197,245 +108,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       try {
         localStorage.setItem('pajar-theme', inverted ? 'paper' : 'inverted');
-      } catch (e) { /* storage unavailable */ }
+      } catch (e) { /* ignore storage restrictions */ }
       syncPressed();
-      window.setTimeout(() => root.classList.remove('theme-transition'), 380);
     });
   }
 
   /* ---------------------------------------------------------------------
-     5. Hero Metric Count-Up (final text always exact)
-     --------------------------------------------------------------------- */
-  const metrics = $$('[data-count]');
-
-  const countUp = (el) => {
-    const node = el.firstChild;
-    if (!node || node.nodeType !== Node.TEXT_NODE) return;
-    const match = node.textContent.match(/^(\D*)(\d+)(\D*)$/);
-    if (!match) return;
-
-    const [, prefix, digits, suffix] = match;
-    const target = parseInt(digits, 10);
-    if (!Number.isFinite(target)) return;
-
-    const duration = 1000;
-    const start = performance.now();
-
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      node.textContent = prefix + Math.round(eased * target) + (suffix || '');
-      if (p < 1) requestAnimationFrame(tick);
-      else node.textContent = prefix + target + (suffix || '');
-    };
-    requestAnimationFrame(tick);
-  };
-
-  if (metrics.length && 'IntersectionObserver' in window && !reduceMotion && !staticMode) {
-    const metricObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        countUp(entry.target);
-        metricObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-    metrics.forEach((el) => metricObserver.observe(el));
-  }
-
-  /* ---------------------------------------------------------------------
-     6. Scroll Reveal Engine (Staggered iOS Spring + Section Headers)
-     --------------------------------------------------------------------- */
-  // Automatically tag section headers, titles, and filter bar so every section
-  // animates fluidly on scroll instead of only cards.
-  const autoRevealSelectors = [
-    '.section-marker',
-    '.section .display-title',
-    '.services-desc',
-    '.exp-header-desc',
-    '.portfolio-header-right',
-    '.filter-row',
-    '.exp-languages'
-  ];
-  $$(autoRevealSelectors.join(', ')).forEach((el) => {
-    if (!el.hasAttribute('data-reveal')) {
-      el.setAttribute('data-reveal', '');
-    }
-  });
-
-  let revealObserver = null;
-  if ('IntersectionObserver' in window && !staticMode && !reduceMotion) {
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-revealed');
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
-  }
-
-  const initReveals = (scope = document) => {
-    const els = $$('[data-reveal]', scope);
-    els.forEach((el) => {
-      const parent = el.parentElement;
-      if (parent) {
-        const siblings = $$('[data-reveal]', parent).filter((s) => s.parentElement === parent);
-        el.style.setProperty('--stagger', Math.max(0, siblings.indexOf(el)));
-      }
-
-      if (staticMode || reduceMotion || !revealObserver) {
-        el.classList.add('is-revealed');
-        if (staticMode) {
-          el.style.transition = 'none';
-          el.style.opacity = '1';
-          el.style.transform = 'none';
-          el.style.filter = 'none';
-        }
-        return;
-      }
-
-      // Immediately reveal elements already well inside the viewport, observe the rest
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
-        el.classList.add('is-revealed');
-      } else if (!el.classList.contains('is-revealed')) {
-        revealObserver.observe(el);
-      }
-    });
-  };
-
-  initReveals();
-
-  /* ---------------------------------------------------------------------
-     7. Interactive Liquid Glass Specular Glare & Precision 3D Micro-Tilt
-     --------------------------------------------------------------------- */
-  const glassCardSelector = [
-    '.hero-intro',
-    '.metric',
-    '.spec-sheet',
-    '.about-content',
-    '.service-card',
-    '.exp-entry',
-    '.exp-meta-block',
-    '.project-card',
-    '.contact-left',
-    '.contact-form-card'
-  ].join(', ');
-
-  const initInteractiveGlass = (scope = document) => {
-    if (!finePointer || reduceMotion || staticMode) return;
-    const cards = $$(glassCardSelector, scope);
-    cards.forEach((card) => {
-      if (card.dataset.glassBound === '1') return;
-      card.dataset.glassBound = '1';
-
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', `${x.toFixed(0)}px`);
-        card.style.setProperty('--my', `${y.toFixed(0)}px`);
-
-        // Precision micro-tilt (gentler on wide cards)
-        const maxDeg = rect.width > 640 ? 0.85 : 1.75;
-        const normX = (x / rect.width) - 0.5;
-        const normY = (y / rect.height) - 0.5;
-        const ry = (normX * maxDeg * 2).toFixed(2);
-        const rx = (-normY * maxDeg * 2).toFixed(2);
-        card.style.setProperty('--rx', `${rx}deg`);
-        card.style.setProperty('--ry', `${ry}deg`);
-      }, { passive: true });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      }, { passive: true });
-    });
-  };
-
-  initInteractiveGlass();
-
-  /* ---------------------------------------------------------------------
-     8. Portfolio Filtering with FLIP Spring Animation & Spotlight State
+     4. Portfolio Category Filter
      --------------------------------------------------------------------- */
   const filterBtns = $$('.filter-btn');
-  const projectsGrid = $('.projects-grid');
-  let projectCards = $$('.project-card');
-  const flipEase = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
   const matchesFilter = (card, value) => {
     const cat = card.getAttribute('data-category') || '';
     return value === 'all' || cat.split(/\s+/).includes(value);
   };
 
-  const syncFeaturedProjectCard = (filterValue) => {
-    projectCards = $$('.project-card');
-    if (projectsGrid) {
-      projectsGrid.classList.toggle('is-filtered', filterValue !== 'all');
-    }
-    projectCards.forEach((card, idx) => {
-      card.classList.toggle('is-featured', filterValue === 'all' && idx === 0);
-    });
-  };
-
-  syncFeaturedProjectCard('all');
-
   const applyFilter = (value) => {
-    projectCards = $$('.project-card');
-    const visibleBefore = new Map();
-    projectCards.forEach((card) => {
-      visibleBefore.set(card, !card.classList.contains('is-hidden'));
-    });
-
-    const firstRects = new Map();
-    if (!reduceMotion && !staticMode) {
-      projectCards.forEach((card) => {
-        if (!card.classList.contains('is-hidden')) {
-          firstRects.set(card, card.getBoundingClientRect());
-        }
-      });
-    }
-
-    syncFeaturedProjectCard(value);
-
-    projectCards.forEach((card) => {
+    const cards = $$('.project-card');
+    cards.forEach((card, idx) => {
       const match = matchesFilter(card, value);
       card.classList.toggle('is-hidden', !match);
-      if (match) card.classList.add('is-revealed');
-    });
-
-    if (reduceMotion || staticMode) return;
-
-    requestAnimationFrame(() => {
-      projectCards.forEach((card) => {
-        if (card.classList.contains('is-hidden')) return;
-
-        const wasVisible = visibleBefore.get(card);
-        if (!wasVisible) {
-          card.animate(
-            [
-              { opacity: 0, transform: 'translate3d(0, 18px, 0) scale(0.96)', filter: 'blur(4px)' },
-              { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)', filter: 'blur(0px)' }
-            ],
-            { duration: 380, easing: flipEase }
-          );
-          return;
-        }
-
-        const first = firstRects.get(card);
-        if (!first) return;
-        const last = card.getBoundingClientRect();
-        const dx = first.left - last.left;
-        const dy = first.top - last.top;
-        if (!dx && !dy) return;
-
-        card.animate(
-          [{ transform: `translate3d(${dx}px, ${dy}px, 0)` }, { transform: 'translate3d(0, 0, 0)' }],
-          { duration: 440, easing: flipEase }
-        );
-      });
+      card.classList.toggle('is-featured', value === 'all' && idx === 0);
     });
   };
+
+  applyFilter('all');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -446,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------------------------------------------------------------------
-     9. Project Preview Modal
+     5. Accessible Project Detail Modal
      --------------------------------------------------------------------- */
   const modal = $('#projectModal');
   const modalImg = $('#modalImg');
@@ -459,7 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const openModal = (card) => {
     if (!modal) return;
-
     const img = $('.project-thumb img', card);
     const category = $('.project-chip', card);
     const title = $('.project-title', card);
@@ -468,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (modalImg && img) {
       modalImg.src = img.src;
-      modalImg.alt = img.alt || (title ? title.textContent : 'Work preview');
+      modalImg.alt = img.alt || (title ? title.textContent : 'Project preview');
     }
     if (modalCategory && category) modalCategory.textContent = category.textContent;
     if (modalTitle && title) modalTitle.textContent = title.textContent;
@@ -498,8 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const bindProjectInteractions = () => {
-    projectCards = $$('.project-card');
-    projectCards.forEach((card) => {
+    $$('.project-card').forEach((card) => {
       $$('.project-thumb, .btn-explore', card).forEach((el) => {
         el.onclick = (e) => {
           e.preventDefault();
@@ -511,9 +206,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   bindProjectInteractions();
 
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal();
+  });
+
   /* ---------------------------------------------------------------------
-     10. CMS Integration: Sync Full Content from Turso Database
-         (Preserves Scroll Reveal & Interactive Glass Glare on Re-render)
+     6. CMS Synchronization (/api/content)
      --------------------------------------------------------------------- */
   const syncFullContentFromCMS = async () => {
     try {
@@ -525,16 +229,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const { content = {}, services = [], experiences = [], projects = [] } = data;
       const { hero, about, contact } = content;
 
-      // 1. Sync Hero Section
       if (hero) {
-        const metaTags = $$('.hero-meta .mono-tag');
-        if (metaTags[0] && hero.roleTag) metaTags[0].textContent = hero.roleTag;
-        if (metaTags[1] && hero.locationTag) metaTags[1].textContent = hero.locationTag;
+        const roleEl = $('#heroRoleText');
+        const locEl = $('#heroLocationText');
+        if (roleEl && hero.roleTag) roleEl.textContent = hero.roleTag.replace(/^\/\/\s*/, '');
+        if (locEl && hero.locationTag) locEl.textContent = hero.locationTag;
 
         const h1Solid = $('.hero-heading .hero-line--solid');
-        const h1Outline = $('.hero-heading .hero-line--outline');
+        const h1Sub = $('.hero-heading .hero-line--outline');
         if (h1Solid && hero.headingLine1) h1Solid.textContent = hero.headingLine1;
-        if (h1Outline && hero.headingLine2) h1Outline.textContent = hero.headingLine2;
+        if (h1Sub && hero.headingLine2) h1Sub.textContent = hero.headingLine2;
 
         const heroIntroP = $('.hero-intro p');
         if (heroIntroP && hero.intro) heroIntroP.textContent = hero.intro;
@@ -542,23 +246,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Array.isArray(hero.metrics)) {
           const metricEls = $$('.hero-metrics .metric');
           hero.metrics.forEach((m, idx) => {
-            if (metricEls[idx]) {
-              const valEl = $('.metric-val', metricEls[idx]);
-              const lblEl = $('.metric-lbl', metricEls[idx]);
-              if (valEl && m.val) valEl.textContent = m.val;
-              if (lblEl && m.lbl) lblEl.textContent = m.lbl;
-            }
+            if (!metricEls[idx]) return;
+            const valEl = $('.metric-val', metricEls[idx]);
+            const lblEl = $('.metric-lbl', metricEls[idx]);
+            if (valEl && m.val) valEl.textContent = m.val;
+            if (lblEl && m.lbl) lblEl.textContent = m.lbl;
           });
         }
 
         if (hero.tickerItems) {
-          const items = hero.tickerItems.split(',').map((t) => t.trim()).filter(Boolean);
-          const tickerHtml = items.map((t) => `<div class="ticker-item">${t} <span class="ticker-star">&bull;</span></div>`).join('');
-          $$('.ticker-group').forEach((g) => { g.innerHTML = tickerHtml; });
+          const stackList = $('#coreStackList');
+          if (stackList) {
+            const items = hero.tickerItems.split(',').map((t) => t.trim()).filter(Boolean);
+            stackList.innerHTML = items.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+          }
         }
       }
 
-      // 2. Sync About Section
       if (about) {
         if (about.aboutLead) {
           const leadEl = $('.about-lead');
@@ -569,47 +273,37 @@ document.addEventListener('DOMContentLoaded', () => {
           if (subEl) subEl.textContent = about.aboutSub;
         }
         if (about.cvLink) {
-          const cvBtn = $('.about-top-row a.btn-outline');
-          if (cvBtn) cvBtn.setAttribute('href', about.cvLink);
+          $$('a[data-cv-link]').forEach((a) => a.setAttribute('href', about.cvLink));
         }
         if (Array.isArray(about.specSheet)) {
           const specContainer = $('.spec-sheet');
           if (specContainer) {
-            const rowsHtml = about.specSheet.map((s) => `
-              <div class="spec-row"><span class="spec-k">${s.k}</span><span class="spec-v">${s.v}</span></div>`
+            const rowsHtml = about.specSheet.map((s) =>
+              `<div class="spec-row"><span class="spec-k">${escapeHtml(s.k)}</span><span class="spec-v">${escapeHtml(s.v)}</span></div>`
             ).join('');
-            specContainer.innerHTML = `<div class="spec-sheet-title"><span>Spec Sheet</span><span>01</span></div>${rowsHtml}`;
+            specContainer.innerHTML = `<div class="spec-sheet-title"><span>Profile Specification</span><span>01</span></div>${rowsHtml}`;
           }
         }
       }
 
-      // 3. Sync Services Section
       if (Array.isArray(services) && services.length > 0) {
         const servicesGridEl = $('.services-grid');
         if (servicesGridEl) {
           servicesGridEl.innerHTML = services.map((s, idx) => {
             const sTags = (s.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
-            const tagsHtml = sTags.map((t) => `<span class="tag">${t}</span>`).join('');
-            const imgSrc = s.image || 'images/siarvi.webp';
+            const tagsHtml = sTags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
             const num = String(idx + 1).padStart(2, '0');
-
             return `
-              <article class="service-card" data-reveal>
+              <article class="service-card">
                 <span class="card-index">${num}</span>
-                <div class="service-card-art">
-                  <img src="${imgSrc}" alt="${s.title}" loading="lazy" decoding="async">
-                </div>
-                <h3 class="service-card-title">${s.title}</h3>
-                <p class="service-card-desc">${s.description}</p>
+                <h3 class="service-card-title">${escapeHtml(s.title)}</h3>
+                <p class="service-card-desc">${escapeHtml(s.description)}</p>
                 <div class="service-tags">${tagsHtml}</div>
               </article>`;
           }).join('\n');
-          initReveals(servicesGridEl);
-          initInteractiveGlass(servicesGridEl);
         }
       }
 
-      // 4. Sync Experiences Section
       if (Array.isArray(experiences) && experiences.length > 0) {
         const expTimelineEl = $('.exp-timeline');
         if (expTimelineEl) {
@@ -629,82 +323,66 @@ document.addEventListener('DOMContentLoaded', () => {
               } catch (err) {
                 bullets = [r.bullets];
               }
-              const bulletList = bullets.map((b) => `<li>${b}</li>`).join('');
-
+              const bulletList = bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('');
               return `
                 <div class="exp-role">
                   <div class="exp-role-head">
-                    <h3 class="exp-role-title">${r.role_title}</h3>
-                    <span class="exp-period">${r.role_period}</span>
+                    <h3 class="exp-role-title">${escapeHtml(r.role_title)}</h3>
+                    <span class="exp-period">${escapeHtml(r.role_period)}</span>
                   </div>
-                  ${r.stack ? `<div class="exp-stack">${r.stack}</div>` : ''}
+                  ${r.stack ? `<div class="exp-stack">${escapeHtml(r.stack)}</div>` : ''}
                   <ul class="exp-list">${bulletList}</ul>
                 </div>`;
             }).join('\n');
 
             return `
-              <article class="exp-entry" data-reveal>
+              <article class="exp-entry">
                 <div class="exp-company-row">
-                  <span class="exp-company">${c.company}</span>
-                  <span class="exp-company-period">${c.period}</span>
+                  <span class="exp-company">${escapeHtml(c.company)}</span>
+                  <span class="exp-company-period">${escapeHtml(c.period)}</span>
                 </div>
-                ${rolesHtml}
+                <div class="exp-roles-col">
+                  ${rolesHtml}
+                </div>
               </article>`;
           }).join('\n');
-          initReveals(expTimelineEl);
-          initInteractiveGlass(expTimelineEl);
         }
       }
 
-      // 5. Sync Projects Section
       if (Array.isArray(projects) && projects.length > 0) {
         const grid = $('.projects-grid');
         if (grid) {
           grid.innerHTML = projects.map((p, idx) => {
             const tags = (p.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
-            const tagsHtml = tags.map((t) => `<span class="tag tag--mono">${t}</span>`).join('\n                ');
-            const imgSrc = p.image || 'images/jasakita.webp';
+            const tagsHtml = tags.map((t) => `<span class="tag tag--mono">${escapeHtml(t)}</span>`).join('');
+            const imgSrc = escapeHtml(p.image || 'images/jasakita.webp');
             const featuredClass = idx === 0 ? ' is-featured' : '';
-
             return `
-              <article class="project-card${featuredClass}" data-category="${p.category || 'fullstack'}" data-reveal>
+              <article class="project-card${featuredClass}" data-category="${escapeHtml(p.category || 'fullstack')}">
                 <div class="project-thumb">
-                  <span class="project-chip">${p.chip || 'Project'}</span>
-                  <img src="${imgSrc}" alt="${p.title}" loading="lazy" decoding="async">
+                  <span class="project-chip">${escapeHtml(p.chip || 'Project')}</span>
+                  <img src="${imgSrc}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async">
                 </div>
                 <div class="project-info">
-                  <h3 class="project-title">${p.title}</h3>
-                  <p class="project-desc">${p.description || ''}</p>
-                  <div class="project-tags">
-                    ${tagsHtml}
-                  </div>
+                  <h3 class="project-title">${escapeHtml(p.title)}</h3>
+                  <p class="project-desc">${escapeHtml(p.description || '')}</p>
+                  <div class="project-tags">${tagsHtml}</div>
                   <div class="project-action">
-                    <button class="btn-explore" type="button">
-                      View Full Details &nearr;
-                    </button>
+                    <button class="btn-explore" type="button">View Details &rarr;</button>
                   </div>
                 </div>
               </article>`;
           }).join('\n');
 
           const allFilterBtn = $('.filter-btn[data-filter="all"]');
-          if (allFilterBtn) {
-            allFilterBtn.textContent = `All Projects (${projects.length})`;
-          }
+          if (allFilterBtn) allFilterBtn.textContent = `All Projects (${projects.length})`;
 
           bindProjectInteractions();
-          initReveals(grid);
-          initInteractiveGlass(grid);
-
           const activeFilter = $('.filter-btn.is-active');
-          if (activeFilter) {
-            const currentFilter = activeFilter.getAttribute('data-filter') || 'all';
-            if (currentFilter !== 'all') applyFilter(currentFilter);
-          }
+          applyFilter(activeFilter ? activeFilter.getAttribute('data-filter') || 'all' : 'all');
         }
       }
 
-      // 6. Sync Contact Section
       if (contact) {
         const contactTitleEl = $('.contact-left h2');
         if (contactTitleEl && contact.heading) contactTitleEl.textContent = contact.heading;
@@ -718,7 +396,6 @@ document.addEventListener('DOMContentLoaded', () => {
           const copyEmailBtn = $('.btn-copy-email');
           if (copyEmailBtn) copyEmailBtn.setAttribute('data-email', contact.email);
         }
-
         if (contact.github) {
           const ghLink = $('.contact-social a[href*="github"]');
           if (ghLink) ghLink.setAttribute('href', contact.github);
@@ -735,29 +412,15 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       }
-
-      refreshParallaxTargets();
-      updateProgressAndParallax();
     } catch (err) {
-      console.debug('CMS fetch fallback to static HTML:', err);
+      /* Static HTML fallback active */
     }
   };
 
   syncFullContentFromCMS();
 
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal();
-  });
-
   /* ---------------------------------------------------------------------
-     11. One-Click Copy Email + Toast
+     7. Copy Email & Contact Form Submission
      --------------------------------------------------------------------- */
   const copyBtn = $('.btn-copy-email');
   const toast = $('#toastNotification');
@@ -767,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const msgEl = $('.toast-msg', toast);
     if (msgEl) msgEl.textContent = msg;
     toast.classList.add('show');
-    window.setTimeout(() => toast.classList.remove('show'), 3200);
+    window.setTimeout(() => toast.classList.remove('show'), 2800);
   };
 
   if (copyBtn) {
@@ -786,58 +449,52 @@ document.addEventListener('DOMContentLoaded', () => {
           document.execCommand('copy');
           document.body.removeChild(ta);
         }
-        showToast('Email copied to clipboard!');
+        showToast('Email copied to clipboard');
       } catch (err) {
-        showToast('Direct email: ' + email);
+        showToast('Email: ' + email);
       }
     });
   }
 
-  /* ---------------------------------------------------------------------
-     12. Contact Form -> Resend (via /api/contact)
-     --------------------------------------------------------------------- */
   const form = $('#contactForm');
   if (form) {
     const submitBtn = form.querySelector('button[type="submit"]');
-
     const setSubmitting = (on) => {
       if (!submitBtn) return;
       submitBtn.disabled = on;
       if (!submitBtn.dataset.label) submitBtn.dataset.label = submitBtn.textContent;
-      submitBtn.textContent = on ? 'Sending…' : submitBtn.dataset.label;
+      submitBtn.textContent = on ? 'Sending...' : submitBtn.dataset.label;
     };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
       const fd = new FormData(form);
-      const name = String(fd.get('name') || '').trim();
-      const email = String(fd.get('email') || '').trim();
-      const message = String(fd.get('message') || '').trim();
-      const company = String(fd.get('company') || '').trim();
+      const payload = {
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        message: String(fd.get('message') || '').trim(),
+        company: String(fd.get('company') || '').trim()
+      };
 
       setSubmitting(true);
       try {
         const r = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, message, company }),
+          body: JSON.stringify(payload)
         });
-
         if (!r.ok) {
           let detail = '';
           try {
             const resData = await r.json();
             detail = resData.detail || resData.error || '';
-            console.error('Contact error:', resData);
           } catch (err) { /* ignore */ }
           throw new Error(detail || `HTTP ${r.status}`);
         }
-
         form.reset();
-        showToast("Message sent. I'll get back to you soon.");
+        showToast('Message sent. Thank you for reaching out.');
       } catch (err) {
-        showToast('Send failed. Email me directly: pajarr2302@gmail.com');
+        showToast('Could not send message. Please email pajarr2302@gmail.com directly.');
       } finally {
         setSubmitting(false);
       }

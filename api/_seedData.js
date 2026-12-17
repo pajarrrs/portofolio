@@ -4,7 +4,7 @@ const projects = [
     title: 'Laci — Offline Personal Vault & Encrypted Notes App',
     category: 'fullstack',
     chip: 'Mobile Vault & Security',
-    description: 'Aplikasi mobile React Native bergaya iOS clean (offline-first) untuk menyimpan data pribadi, kredensial, nomor rekening bank, kartu, dan catatan terstruktur. Dilindungi PIN 6 digit & Biometrik, enkripsi lokal AES-256-GCM + modul native Android PBKDF2-HMAC-SHA256 (80.000 iterasi), kategori kustom adaptif, auto-lock, proteksi screenshot, cadangan terenkripsi .laci, serta impor massal CSV.',
+    description: 'Offline-first React Native mobile vault for storing personal records, credentials, bank accounts, cards, and structured notes. Secured with a 6-digit PIN & biometrics, local AES-256-GCM encryption + native Android PBKDF2-HMAC-SHA256 (80,000 iterations), custom categories, auto-lock, screenshot protection, encrypted .laci backups, and bulk CSV import.',
     tags: 'React Native, Expo, TypeScript, AES-256-GCM',
     image: 'images/laci-vault.webp',
     order_index: 0
@@ -13,7 +13,7 @@ const projects = [
     title: 'SplitStruk — AI Receipt OCR & Precision Split-Bill PWA',
     category: 'fullstack enterprise',
     chip: 'AI OCR & Fintech PWA',
-    description: 'Aplikasi PWA bergaya iOS untuk scan struk belanja & restoran (Hybrid Gemini Vision + Tesseract.js lokal), edit item/harga/pajak/diskon, patungan multi-orang dengan pembagian integer IDR presisi tanpa selisih Rp1, tracking status lunas, upload QRIS, serta link tagihan & rekap WhatsApp siap bagikan.',
+    description: 'Mobile-first PWA for scanning retail and restaurant receipts using hybrid Gemini Vision + local Tesseract.js OCR. Supports line-item, tax, and discount editing, multi-person integer IDR split calculations with zero Rp1 rounding discrepancy, payment status tracking, QRIS uploads, and shareable WhatsApp bill summaries.',
     tags: 'Next.js, Gemini Vision, Tesseract.js, SQLite',
     image: 'images/splitstruk.webp',
     order_index: 1
@@ -22,7 +22,7 @@ const projects = [
     title: 'Abangku Driver — Office Group Ordering PWA & Live Tracking',
     category: 'fullstack enterprise',
     chip: 'PWA & Live Maps',
-    description: 'Aplikasi PWA mobile-first untuk pemesanan titip makan & barang kantor dalam 2 sesi harian dengan pembagian 2 driver. Dilengkapi batching otomatis per warung, distribusi QRIS pedagang tanpa spam grup, input harga massal + price memory, pelacakan GPS driver real-time, notifikasi sesi, dan panel Super Admin.',
+    description: 'Mobile-first group ordering PWA managing two daily office meal and errand sessions across two drivers. Features automatic merchant batching, direct merchant QRIS distribution, bulk pricing with price memory, live Leaflet GPS driver tracking, session notifications, and an operations admin panel.',
     tags: 'Next.js, Tailwind CSS, SQLite, Leaflet GPS',
     image: 'images/abangku-driver.webp',
     order_index: 2
@@ -31,171 +31,171 @@ const projects = [
     title: 'JasaKita — On-Demand Service Marketplace & Bidding',
     category: 'fullstack enterprise',
     chip: 'Marketplace & Mobile',
-    description: 'Platform marketplace on-demand untuk jasa spesifik dengan sistem request dan lelang penawaran (bidding) real-time antar mitra. Terintegrasi dengan aplikasi mobile Android untuk pelanggan dan mitra kerja.',
+    description: 'On-demand service marketplace featuring structured customer requests and real-time partner price bidding over WebSockets, integrated with Android apps for both customers and service partners.',
     tags: 'Laravel, Livewire Flux, Pusher JS, Capacitor',
     image: 'images/jasakita.webp',
-    order_index: 1
+    order_index: 3
   },
   {
     title: 'MuslimApps — Islamic Companion & Quranic Mobile App',
     category: 'fullstack',
     chip: 'Mobile & API Integration',
-    description: "Aplikasi mobile ibadah Muslim modern dengan fitur jadwal sholat akurat standar Kemenag, kompas arah kiblat, tasbih digital, serta Al-Qur'an 114 surah lengkap dengan transliterasi, terjemahan, dan audio murottal via integrasi RESTful API.",
+    description: 'Mobile Islamic companion delivering Kemenag-calibrated prayer schedules, Qibla compass, digital tasbih, and the complete 114-surah Quran with transliteration, Indonesian/English translation, and audio recitation via REST APIs.',
     tags: 'React Native, Capacitor, RESTful API, Mobile App',
     image: 'images/muslimapps.webp',
-    order_index: 2
+    order_index: 4
   },
   {
     title: 'JukutTaman (SiJukut) — Lawn Supply & Dynamic Cost Estimator',
     category: 'fullstack enterprise',
     chip: 'E-Commerce & Tool',
-    description: 'Platform e-commerce dan kalkulator estimasi biaya rumput taman interaktif dengan slider luas area dinamis, pemilihan varietas rumput, kalkulasi jasa tanam, dan direct WhatsApp order integration.',
-    tags: 'Laravel / Next.js, TailwindCSS, Dynamic Calculator, WhatsApp API',
+    description: 'E-commerce storefront and interactive lawn installation cost estimator with dynamic area sliders, grass variety selection, labor calculation, and direct WhatsApp order checkout.',
+    tags: 'Laravel, Next.js, Tailwind CSS, WhatsApp API',
     image: 'images/sijukut.webp',
-    order_index: 3
-  },
-  {
-    title: 'Siarvi - Surveilans Penyakit DBD Kemenkes',
-    category: 'healthtech',
-    chip: 'Gov / Healthtech',
-    description: 'Platform surveilans epidemiologi Kemenkes RI untuk pemantauan dan pengendalian penyebaran Arbovirosis skala nasional.',
-    tags: 'CakePHP, MySQL, GIS Region',
-    image: 'images/siarvi.webp',
-    order_index: 4
-  },
-  {
-    title: 'SiPTM - Monitoring Faktor Risiko Diabetes',
-    category: 'healthtech',
-    chip: 'Gov / Healthtech',
-    description: 'Platform monitoring skrining faktor risiko penyakit tidak menular (diabetes & hipertensi) terintegrasi puskesmas.',
-    tags: 'CakePHP, MySQL, Analytics',
-    image: 'images/siptm.webp',
     order_index: 5
   },
   {
-    title: 'FieldTrack - Team Task & Operations Hub',
-    category: 'fullstack',
-    chip: 'SaaS / Fullstack',
-    description: 'Aplikasi manajemen tugas kolaboratif tim lapangan dengan kanban board real-time, time tracking, dan granular permissions.',
-    tags: 'Next.js, AdonisJS, TypeScript',
-    image: 'images/fieldtrack.webp',
+    title: 'Siarvi — National Dengue Surveillance Platform (Kemenkes RI)',
+    category: 'healthtech',
+    chip: 'Gov / Healthtech',
+    description: 'Nationwide epidemiological surveillance platform for the Ministry of Health of Indonesia (Kemenkes RI) to monitor, map, and control Arbovirosis (dengue) outbreaks across regional health offices.',
+    tags: 'CakePHP, MySQL, GIS Mapping',
+    image: 'images/siarvi.webp',
     order_index: 6
   },
   {
-    title: 'Farmalkes - Elektronik Suplemen Farmakope',
+    title: 'SiPTM — Non-Communicable Disease Risk Monitoring',
     category: 'healthtech',
-    chip: 'Gov / Standards',
-    description: 'Portal dokumen standarisasi mutu sediaan farmasi dan regulasi bahan baku obat Kementerian Kesehatan RI.',
-    tags: 'CakePHP, PostgreSQL, Archive',
-    image: 'images/farmakope.webp',
+    chip: 'Gov / Healthtech',
+    description: 'Regional health screening and surveillance system tracking diabetes, hypertension, and non-communicable disease risk factors across integrated community health centers (Puskesmas).',
+    tags: 'CakePHP, MySQL, Health Analytics',
+    image: 'images/siptm.webp',
     order_index: 7
   },
   {
-    title: 'E-FILCA - Agregasi POPM Kecacingan',
-    category: 'healthtech',
-    chip: 'Gov / Health',
-    description: 'Sistem agregasi pemberian obat pencegahan massal (POPM) kecacingan nasional untuk pemantauan intervensi anak sekolah.',
-    tags: 'Laravel, MySQL, Validation',
-    image: 'images/efilca.webp',
+    title: 'FieldTrack — Team Task & Operations Hub',
+    category: 'fullstack',
+    chip: 'SaaS / Fullstack',
+    description: 'Collaborative task and field operations management platform with real-time Kanban boards, activity time tracking, and role-based access control.',
+    tags: 'Next.js, AdonisJS, TypeScript, PostgreSQL',
+    image: 'images/fieldtrack.webp',
     order_index: 8
   },
   {
-    title: 'Cafe Cashier & Stock Inventory POS',
-    category: 'enterprise',
-    chip: 'Retail POS',
-    description: 'Aplikasi kasir coffee shop dengan pemotongan stok bahan baku otomatis, display kitchen order, dan pelaporan omzet.',
-    tags: 'Laravel, MySQL, Thermal Print',
-    image: 'images/cafe.webp',
+    title: 'Farmalkes — Electronic Indonesian Pharmacopoeia Portal',
+    category: 'healthtech',
+    chip: 'Gov / Standards',
+    description: 'Official digital publication and regulatory archive portal for pharmaceutical quality standards and raw material monographs under the Ministry of Health of Indonesia.',
+    tags: 'CakePHP, PostgreSQL, Document Archive',
+    image: 'images/farmakope.webp',
     order_index: 9
   },
   {
-    title: 'Inalog - Logistik & Pergudangan',
-    category: 'enterprise',
-    chip: 'Logistics',
-    description: 'Sistem pergudangan enterprise untuk pelacakan pergerakan barang, servis peralatan, dan otomasi alur requisition.',
-    tags: 'CakePHP, MySQL, Asset Tracking',
-    image: 'images/inalog.webp',
+    title: 'E-FILCA — National Helminthiasis Mass-Drug Aggregation',
+    category: 'healthtech',
+    chip: 'Gov / Health',
+    description: 'National reporting and data-validation platform aggregating preventive mass drug administration (POPM) coverage for school-age helminthiasis interventions.',
+    tags: 'Laravel, MySQL, Data Validation',
+    image: 'images/efilca.webp',
     order_index: 10
   },
   {
-    title: 'Sistem Pengaduan Aspirasi Siswa & Warga',
-    category: 'fullstack',
-    chip: 'Public Service',
-    description: 'Portal aspirasi transparan dengan tracking tiket status real-time, enkripsi lampiran dokumen, dan panel moderasi.',
-    tags: 'Laravel, MySQL, Ticketing',
-    image: 'images/pemas-2.webp',
+    title: 'Cafe Cashier & Ingredient Inventory POS',
+    category: 'enterprise',
+    chip: 'Retail POS',
+    description: 'Coffee shop point-of-sale system featuring automated recipe-level raw ingredient stock deduction, kitchen order display, thermal receipt printing, and daily revenue reconciliation.',
+    tags: 'Laravel, MySQL, Thermal Print',
+    image: 'images/cafe.webp',
     order_index: 11
   },
   {
-    title: 'Barbershop Cashier & Booking Management',
+    title: 'Inalog — Enterprise Warehouse & Logistics System',
     category: 'enterprise',
-    chip: 'Retail POS',
-    description: 'Aplikasi kasir multi-layanan dan komisi kapster dengan antrean treatment rambut dan rekap transaksi harian.',
-    tags: 'PHP Native, MySQL, Commissions',
-    image: 'images/barber.webp',
+    chip: 'Logistics',
+    description: 'Enterprise warehouse management system tracking stock movements, equipment maintenance lifecycles, item scanning, and multi-stage requisition approvals.',
+    tags: 'CakePHP, MySQL, Asset Tracking',
+    image: 'images/inalog.webp',
     order_index: 12
   },
   {
-    title: 'Digital Library Circulation System',
+    title: 'Public & Student Grievance Ticketing Portal',
+    category: 'fullstack',
+    chip: 'Public Service',
+    description: 'Transparent public grievance and aspiration portal with real-time ticket status tracking, encrypted document attachments, and a moderation workflow dashboard.',
+    tags: 'Laravel, MySQL, Ticketing',
+    image: 'images/pemas-2.webp',
+    order_index: 13
+  },
+  {
+    title: 'Barbershop POS, Queue & Staff Commission System',
+    category: 'enterprise',
+    chip: 'Retail POS',
+    description: 'Multi-service barbershop point-of-sale system managing live chair queues, automated barber commission calculations, and end-of-day financial summaries.',
+    tags: 'PHP, MySQL, Commission Engine',
+    image: 'images/barber.webp',
+    order_index: 14
+  },
+  {
+    title: 'Digital Library Circulation & Barcode System',
     category: 'enterprise',
     chip: 'Info System',
-    description: 'Sistem sirkulasi peminjaman buku digital, kartu barcode anggota, dan perhitungan denda keterlambatan otomatis.',
+    description: 'Library catalog and circulation management system with barcode member cards, borrowing/return workflows, and automated overdue fine calculation.',
     tags: 'Laravel, MySQL, Barcode Scan',
     image: 'images/perpus.webp',
-    order_index: 13
+    order_index: 15
   }
 ];
 
 const hero = {
-  roleTag: '// Software Engineer',
-  locationTag: 'Bogor, ID — UTC+7',
-  headingLine1: 'BUILD',
-  headingLine2: 'NOW',
-  intro: "Software Engineer specializing in enterprise web applications, high-performance APIs, and reliable production systems that scale.",
-  ctaText: 'Explore Works',
+  roleTag: 'Software Engineer',
+  locationTag: 'Bogor, ID · UTC+7',
+  headingLine1: 'Pajar',
+  headingLine2: 'Software Engineer building reliable enterprise web systems.',
+  intro: '3+ years of experience developing and maintaining production applications across retail E-Commerce, ERP, logistics, HRIS, and national healthcare systems — focused on query performance, data integrity, and maintainable code.',
+  ctaText: 'View Selected Work',
   ctaLink: '#portfolio',
   metrics: [
     { val: '3+', lbl: 'Years Experience' },
-    { val: '16+', lbl: 'Delivered Projects' },
+    { val: '16+', lbl: 'Delivered Systems' },
     { val: '8+', lbl: 'Enterprise Modules' }
   ],
-  tickerItems: 'LARAVEL, PHP, VUE.JS, REACT.JS, NEXT.JS, NODE.JS, MYSQL, POSTGRESQL, REDIS, NGINX, REST API, SENTRY'
+  tickerItems: 'Laravel, PHP, TypeScript, JavaScript, Node.js, Vue.js, React.js, Next.js, PostgreSQL, MySQL, Redis, Nginx, Sentry'
 };
 
 const about = {
   specSheet: [
     { k: 'Name', v: 'Pajar' },
-    { k: 'Role', v: 'Software Engineer' },
-    { k: 'Based In', v: 'Bogor, West Java, ID' },
+    { k: 'Role', v: 'Software Engineer Specialist' },
+    { k: 'Location', v: 'Bogor, West Java, ID' },
     { k: 'Experience', v: '3+ Years' },
-    { k: 'Focus', v: 'Enterprise Web Apps · Query Performance · Live-System Troubleshooting' },
-    { k: 'Status', v: 'Open to WFO — Jabodetabek' }
+    { k: 'Focus', v: 'Enterprise Web, Query Optimization, Production Debugging' },
+    { k: 'Availability', v: 'Open to WFO — Jabodetabek' }
   ],
   cvLink: 'assets/CV_Pajar_Software_Engineer.pdf',
   aboutLead: 'Software Engineer with 3+ years of experience building and maintaining enterprise web applications for retail, ERP, logistics, HRIS, and government systems.',
-  aboutSub: 'Fullstack across Laravel, Node.js, React.js, Next.js, and Vue.js — with a strong focus on query performance, clean and maintainable code, and live-system troubleshooting. I turn slow or error-prone workflows into reliable features, working closely with business users and cross-functional teams.'
+  aboutSub: 'Working across Laravel, Node.js, Vue.js, React.js, and Next.js with a strong focus on database query performance, defensive data handling, and live-system troubleshooting. I collaborate directly with operational and business teams to turn slow or brittle workflows into dependable production software.'
 };
 
 const services = [
   {
-    title: 'Backend & API Architecture',
-    description: 'Designing scalable RESTful APIs, high-throughput microservices, authentication systems, and optimized database schemas.',
-    tags: 'Laravel, PHP, REST API, MySQL',
+    title: 'Backend & API Engineering',
+    description: 'Designing maintainable REST APIs, asynchronous job pipelines, authentication flows, and relational database schemas tuned for high-volume transactional workloads.',
+    tags: 'Laravel, PHP, Node.js, PostgreSQL, MySQL, Redis',
     image: 'images/siarvi.webp',
     order_index: 0
   },
   {
-    title: 'Healthcare & Gov Systems',
-    description: 'Architecting nationwide epidemiological surveillance platforms with strict data accuracy, multi-tier regional access, and reporting.',
-    tags: 'Health Informatics, MySQL, REST API',
-    image: 'images/siptm.webp',
+    title: 'Enterprise ERP, POS & E-Commerce',
+    description: 'Building and troubleshooting complex ordering flows, invoicing modules, inventory deduction engines, supplier ledgers, and real-time operational dashboards.',
+    tags: 'Laravel, Vue.js, Angular, Next.js, WebSocket, Sentry',
+    image: 'images/fieldtrack.webp',
     order_index: 1
   },
   {
-    title: 'Enterprise POS & SaaS',
-    description: 'Building real-time point-of-sale inventory engines, automated financial reports, thermal print integration, and collaboration tools.',
-    tags: 'Next.js, Node.js, Redis',
-    image: 'images/fieldtrack.webp',
+    title: 'Public-Sector & Healthcare Platforms',
+    description: 'Delivering nationwide epidemiological surveillance, mass-intervention reporting, and logistics systems with multi-tier regional access and strict data validation.',
+    tags: 'Laravel, CakePHP, MySQL, GIS, Data Validation',
+    image: 'images/siptm.webp',
     order_index: 2
   }
 ];
@@ -296,8 +296,8 @@ const experience_meta = {
 };
 
 const contact = {
-  heading: "LET'S TALK.",
-  desc: 'Have a project, full-time engineering opportunity, or contract role? Let’s connect and create something impactful together.',
+  heading: 'Get in Touch',
+  desc: 'Open to full-time Software Engineer roles (WFO Jabodetabek) and backend or fullstack engineering engagements.',
   email: 'pajarr2302@gmail.com',
   github: 'https://github.com/pajarrrs',
   linkedin: 'https://www.linkedin.com/in/pajar-09a1a023b/',

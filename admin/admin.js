@@ -202,7 +202,7 @@ function renderProjects() {
       <div class="p-admin-card" data-id="${p.id}" draggable="true">
         <div class="p-drag-handle" title="Drag to reorder">&#x22EE;&#x22EE;</div>
         <div class="p-thumb">
-          <img src="${escapeHtml(finalSrc)}" alt="${escapeHtml(p.title)}" onerror="this.src='https://placehold.co/600x400/181d21/00e599?text=Preview+Image'">
+          <img src="${escapeHtml(finalSrc)}" alt="${escapeHtml(p.title)}" onerror="this.src='https://placehold.co/600x400/18181b/a1a1aa?text=Preview+Image'">
           <span class="p-chip">${escapeHtml(p.chip || 'Project')}</span>
           <span class="p-order">#${p.order_index ?? 0}</span>
         </div>
@@ -727,13 +727,19 @@ function populateAboutForm() {
   document.getElementById('aboutSub').value = a.aboutSub || '';
 
   const specs = a.specSheet || [];
-  const findSpec = (key) => specs.find(s => s.k === key)?.v || '';
+  const findSpec = (...keys) => {
+    for (const key of keys) {
+      const found = specs.find(s => s.k === key);
+      if (found?.v) return found.v;
+    }
+    return '';
+  };
   document.getElementById('specName').value = findSpec('Name') || 'Pajar';
-  document.getElementById('specRole').value = findSpec('Role') || 'Software Engineer';
-  document.getElementById('specBased').value = findSpec('Based In') || 'Bogor, West Java, ID';
+  document.getElementById('specRole').value = findSpec('Role') || 'Software Engineer Specialist';
+  document.getElementById('specBased').value = findSpec('Location', 'Based In') || 'Bogor, West Java, ID';
   document.getElementById('specExp').value = findSpec('Experience') || '3+ Years';
   document.getElementById('specFocus').value = findSpec('Focus') || '';
-  document.getElementById('specStatus').value = findSpec('Status') || 'Open to WFO — Jabodetabek';
+  document.getElementById('specStatus').value = findSpec('Availability', 'Status') || 'Open to WFO — Jabodetabek';
 }
 
 document.getElementById('aboutForm').addEventListener('submit', async (e) => {
@@ -745,10 +751,10 @@ document.getElementById('aboutForm').addEventListener('submit', async (e) => {
     specSheet: [
       { k: 'Name', v: document.getElementById('specName').value },
       { k: 'Role', v: document.getElementById('specRole').value },
-      { k: 'Based In', v: document.getElementById('specBased').value },
+      { k: 'Location', v: document.getElementById('specBased').value },
       { k: 'Experience', v: document.getElementById('specExp').value },
       { k: 'Focus', v: document.getElementById('specFocus').value },
-      { k: 'Status', v: document.getElementById('specStatus').value }
+      { k: 'Availability', v: document.getElementById('specStatus').value }
     ]
   };
 
