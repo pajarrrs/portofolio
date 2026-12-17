@@ -162,8 +162,7 @@ async function getSystemPrompt() {
   return prompt;
 }
 
-async function callGemini(apiKey, systemPrompt, history, message) {
-  const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+async function callGeminiModel(apiKey, model, systemPrompt, history, message) {
   const contents = [];
 
   for (const turn of history) {
@@ -191,7 +190,7 @@ async function callGemini(apiKey, systemPrompt, history, message) {
           contents,
           generationConfig: {
             temperature: 0.3,
-            maxOutputTokens: 450
+            maxOutputTokens: 1024
           }
         }),
         signal: controller.signal
@@ -200,20 +199,44 @@ async function callGemini(apiKey, systemPrompt, history, message) {
 
     if (!resp.ok) {
       const errText = await resp.text();
-      throw new Error(`Gemini HTTP ${resp.status}: ${errText.slice(0, 200)}`);
+      const err = new Error(`Gemini (${model}) HTTP ${resp.status}: ${errText.slice(0, 200)}`);
+      err.status = resp.status;
+      throw err;
     }
 
     const data = await resp.json();
     const reply = data?.candidates?.[0]?.content?.parts
+      ?.filter((p) => !p.thought)
       ?.map((p) => p.text || '')
       .join('')
       .trim();
 
-    if (!reply) throw new Error('Empty Gemini response');
+    if (!reply) throw new Error(`Empty Gemini response (${model})`);
     return { reply, provider: 'gemini' };
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function callGemini(apiKey, systemPrompt, history, message) {
+  const configured = (process.env.GEMINI_MODEL || '').trim();
+  const candidates = configured
+    ? [configured, 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest']
+    : ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
+
+  const uniqueModels = [...new Set(candidates)];
+  let lastError = null;
+
+  for (const model of uniqueModels) {
+    try {
+      return await callGeminiModel(apiKey, model, systemPrompt, history, message);
+    } catch (err) {
+      lastError = err;
+      if (err.status === 401 || err.status === 403) throw err;
+    }
+  }
+
+  throw lastError || new Error('All Gemini models failed');
 }
 
 async function callGroq(apiKey, systemPrompt, history, message) {
