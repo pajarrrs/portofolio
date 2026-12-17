@@ -500,4 +500,218 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* ---------------------------------------------------------------------
+     8. Ask AI Command Dialog (⌘K / Ctrl+K) -> /api/chat
+     --------------------------------------------------------------------- */
+  const aiModal = $('#aiChatModal');
+  const aiBody = $('#aiChatBody');
+  const aiEmpty = $('#aiEmptyState');
+  const aiMessages = $('#aiMessages');
+  const aiForm = $('#aiChatForm');
+  const aiInput = $('#aiChatInput');
+  const aiSendBtn = $('#aiSendBtn');
+  const aiCloseBtn = $('#aiCloseBtn');
+  const aiClearBtn = $('#aiClearBtn');
+
+  if (!/Mac|iPhone|iPad|iPod/i.test(navigator.platform || '')) {
+    $$('.kbd-hint').forEach((el) => { el.textContent = 'Ctrl K'; });
+  }
+
+  let aiHistory = [];
+  let aiBusy = false;
+  let aiLastFocus = null;
+
+  const formatSafeInline = (raw) => {
+    let safe = escapeHtml(raw);
+    safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+    safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return safe;
+  };
+
+  const renderAssistantHtml = (text) => {
+    const lines = String(text || '').split(/\r?\n/);
+    const blocks = [];
+    let listItems = [];
+
+    const flushList = () => {
+      if (!listItems.length) return;
+      blocks.push(`<ul>${listItems.map((li) => `<li>${li}</li>`).join('')}</ul>`);
+      listItems = [];
+    };
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        flushList();
+        continue;
+      }
+      const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+      if (bulletMatch) {
+        listItems.push(formatSafeInline(bulletMatch[1]));
+      } else {
+        flushList();
+        blocks.push(`<p>${formatSafeInline(line)}</p>`);
+      }
+    }
+    flushList();
+    return blocks.join('') || `<p>${formatSafeInline(text)}</p>`;
+  };
+
+  const openAiModal = () => {
+    if (!aiModal) return;
+    if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+      mobileDrawer.classList.remove('open');
+      if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+    if (modal && modal.classList.contains('active')) closeModal();
+
+    aiLastFocus = document.activeElement;
+    aiModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (aiInput) window.setTimeout(() => aiInput.focus(), 10);
+  };
+
+  const closeAiModal = () => {
+    if (!aiModal || !aiModal.classList.contains('active')) return;
+    aiModal.classList.remove('active');
+    document.body.style.overflow = '';
+    if (aiLastFocus instanceof HTMLElement) aiLastFocus.focus();
+  };
+
+  const appendAiTurn = (role, htmlOrText, isRawHtml = false) => {
+    if (!aiMessages) return null;
+    if (aiEmpty) aiEmpty.hidden = true;
+    aiMessages.hidden = false;
+    if (aiClearBtn) aiClearBtn.hidden = false;
+
+    const wrap = document.createElement('div');
+    wrap.className = `ai-msg ai-msg--${role}`;
+
+    const roleEl = document.createElement('div');
+    roleEl.className = 'ai-msg-role';
+    roleEl.textContent = role === 'user' ? 'You' : 'Assistant';
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'ai-msg-content';
+    if (isRawHtml) {
+      contentEl.innerHTML = htmlOrText;
+    } else {
+      contentEl.textContent = htmlOrText;
+    }
+
+    wrap.appendChild(roleEl);
+    wrap.appendChild(contentEl);
+    aiMessages.appendChild(wrap);
+    if (aiBody) aiBody.scrollTop = aiBody.scrollHeight;
+    return contentEl;
+  };
+
+  const submitAiQuestion = async (questionText) => {
+    const q = String(questionText || '').trim();
+    if (!q || aiBusy) return;
+
+    aiBusy = true;
+    if (aiSendBtn) aiSendBtn.disabled = true;
+    if (aiInput) aiInput.value = '';
+
+    appendAiTurn('user', q, false);
+    const assistantContentEl = appendAiTurn('assistant', '<span class="ai-thinking">Thinking...</span>', true);
+
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: q,
+          history: aiHistory.slice(-6)
+        })
+      });
+
+      let payload = {};
+      try {
+        payload = await resp.json();
+      } catch {
+        payload = {};
+      }
+
+      if (!resp.ok || !payload.ok) {
+        const fallbackMsg = payload.error || 'Unable to reach AI assistant right now. You can contact Pajar at pajarr2302@gmail.com.';
+        if (assistantContentEl) assistantContentEl.innerHTML = renderAssistantHtml(fallbackMsg);
+        return;
+      }
+
+      const reply = String(payload.reply || '').trim();
+      if (assistantContentEl) assistantContentEl.innerHTML = renderAssistantHtml(reply);
+
+      aiHistory.push({ role: 'user', content: q });
+      aiHistory.push({ role: 'assistant', content: reply });
+      if (aiHistory.length > 10) aiHistory = aiHistory.slice(-10);
+    } catch {
+      if (assistantContentEl) {
+        assistantContentEl.innerHTML = renderAssistantHtml(
+          'Connection error. Please try again or email pajarr2302@gmail.com directly.'
+        );
+      }
+    } finally {
+      aiBusy = false;
+      if (aiSendBtn) aiSendBtn.disabled = false;
+      if (aiBody) aiBody.scrollTop = aiBody.scrollHeight;
+      if (aiInput && aiModal && aiModal.classList.contains('active')) aiInput.focus();
+    }
+  };
+
+  $$('[data-open-ai]').forEach((btn) => {
+    btn.addEventListener('click', openAiModal);
+  });
+
+  if (aiCloseBtn) aiCloseBtn.addEventListener('click', closeAiModal);
+
+  if (aiClearBtn) {
+    aiClearBtn.addEventListener('click', () => {
+      if (aiBusy) return;
+      aiHistory = [];
+      if (aiMessages) {
+        aiMessages.innerHTML = '';
+        aiMessages.hidden = true;
+      }
+      if (aiEmpty) aiEmpty.hidden = false;
+      aiClearBtn.hidden = true;
+      if (aiInput) aiInput.focus();
+    });
+  }
+
+  if (aiModal) {
+    aiModal.addEventListener('click', (e) => {
+      if (e.target === aiModal) closeAiModal();
+    });
+  }
+
+  $$('[data-ai-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      submitAiQuestion(btn.getAttribute('data-ai-prompt') || '');
+    });
+  });
+
+  if (aiForm) {
+    aiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (aiInput) submitAiQuestion(aiInput.value);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (aiModal && aiModal.classList.contains('active')) {
+        closeAiModal();
+      } else {
+        openAiModal();
+      }
+      return;
+    }
+    if (e.key === 'Escape' && aiModal && aiModal.classList.contains('active')) {
+      closeAiModal();
+    }
+  });
 });

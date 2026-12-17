@@ -94,6 +94,10 @@
       </nav>
 
       <div class="header-actions">
+        <button class="btn btn-outline header-ai-btn" type="button" data-open-ai aria-haspopup="dialog">
+          <span>Ask AI</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Switch theme">
           <span class="theme-toggle-icon" aria-hidden="true"></span>
         </button>
@@ -114,6 +118,9 @@
       <a href="#experience" class="nav-link">Experience</a>
       <a href="#portfolio" class="nav-link">Projects</a>
       <a href="#contact" class="nav-link">Contact</a>
+      <button class="btn btn-outline drawer-ai" type="button" data-open-ai>
+        Ask AI Assistant
+      </button>
       <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="btn btn-solid drawer-cv" data-cv-link download>
         Download CV
       </a>
@@ -149,6 +156,10 @@
 
         <div class="hero-actions">
           <a href="#portfolio" class="btn btn-solid">View Selected Work</a>
+          <button class="btn btn-outline" type="button" data-open-ai aria-haspopup="dialog">
+            <span>Ask AI</span>
+            <kbd class="kbd-hint">⌘K</kbd>
+          </button>
           <a href="assets/CV_Pajar_Software_Engineer.pdf" target="_blank" class="btn btn-outline" data-cv-link download>Download CV</a>
           <a href="https://github.com/pajarrrs" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub &nearr;</a>
           <a href="https://www.linkedin.com/in/pajar-09a1a023b/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn &nearr;</a>
@@ -956,6 +967,62 @@
         <div class="modal-stack-label">Stack &amp; Architecture</div>
         <div class="modal-chips" id="modalTechStack"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- AI Portfolio Command Dialog (⌘K) -->
+  <div class="modal-backdrop ai-backdrop" id="aiChatModal" role="dialog" aria-modal="true" aria-labelledby="aiDialogTitle">
+    <div class="ai-dialog">
+      <div class="ai-header">
+        <div class="ai-header-left">
+          <span class="status-dot" aria-hidden="true"></span>
+          <h3 class="ai-title" id="aiDialogTitle">Ask about Pajar</h3>
+          <span class="ai-subtitle">CV &middot; Stack &middot; 16 Projects</span>
+        </div>
+        <div class="ai-header-right">
+          <button type="button" class="ai-clear-btn" id="aiClearBtn" hidden>Reset</button>
+          <button type="button" class="ai-esc-btn" id="aiCloseBtn" aria-label="Close AI assistant">ESC</button>
+        </div>
+      </div>
+
+      <div class="ai-body" id="aiChatBody">
+        <div class="ai-empty" id="aiEmptyState">
+          <p class="ai-empty-lead">
+            Ask in English or Bahasa Indonesia about Pajar&rsquo;s engineering experience, database optimization work,
+            tech stack, projects, or WFO availability.
+          </p>
+          <div class="ai-prompts-label">Suggested questions</div>
+          <div class="ai-prompts">
+            <button type="button" class="ai-prompt-btn" data-ai-prompt="What did Pajar build and optimize at Alturian?">
+              What did Pajar build and optimize at Alturian?
+            </button>
+            <button type="button" class="ai-prompt-btn" data-ai-prompt="Summarize Pajar's core backend stack and database experience.">
+              Summarize Pajar&rsquo;s core backend stack and database experience.
+            </button>
+            <button type="button" class="ai-prompt-btn" data-ai-prompt="Which national healthcare or ERP projects has Pajar delivered?">
+              Which national healthcare or ERP projects has Pajar delivered?
+            </button>
+            <button type="button" class="ai-prompt-btn" data-ai-prompt="Apakah Pajar saat ini open WFO untuk area Jabodetabek dan bagaimana kontaknya?">
+              Apakah Pajar open WFO di Jabodetabek dan bagaimana kontaknya?
+            </button>
+          </div>
+        </div>
+
+        <div class="ai-messages" id="aiMessages" hidden></div>
+      </div>
+
+      <form class="ai-composer" id="aiChatForm">
+        <input
+          type="text"
+          id="aiChatInput"
+          class="ai-input"
+          placeholder="Ask a question about Pajar..."
+          maxlength="400"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="aiSendBtn" class="btn btn-solid ai-send-btn">Ask</button>
+      </form>
     </div>
   </div>
 
